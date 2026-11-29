@@ -26,6 +26,7 @@ const state = { screen: 'splash', mode: MODES[0], active: 0, elapsed: 0, running
 
 /* ---------- Navigation ---------- */
 function go(id) {
+  if (id !== state.screen) state.prev = state.screen;
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
   state.screen = id;
   const sc = document.querySelector('#' + id + ' .scroll'); if (sc) sc.scrollTop = 0;
@@ -305,7 +306,8 @@ function endSession() {
   cancelAnimationFrame(raf); state.running = false;
   document.getElementById('summaryChip').textContent = state.mode.chip;
   document.getElementById('summaryTime').textContent = fmt(state.elapsed, true);
-  go('summary');
+  // The session keeps running if the user leaves via the logo; only jump to the summary when they're still watching the timer
+  if (state.screen === 'timer') go('summary');
 }
 document.getElementById('endSession').addEventListener('click', endSession);
 // Presentation helper: double-click the digits (or press F) to run the timer at 60×.
@@ -347,3 +349,80 @@ function updateClock() {
 }
 updateClock();
 setInterval(updateClock, 1000);
+
+
+/* ---------- Agent chat (Claude API via server.js) ---------- */
+const chat = { history: [], busy: false };
+const chatLog = document.getElementById('chatLog');
+const chatInput = document.getElementById('chatInput');
+const sendBtn = document.getElementById('sendBtn');
+document.getElementById('agentBack').addEventListener('click', () =>
+  go(state.prev && state.prev !== 'agent' && state.prev !== 'splash' ? state.prev : 'home'));
+
+// Live app data the agent can use for personal answers
+function appContext() {
+  const mood = document.getElementById('moodScale');
+  const logged = document.getElementById('mood').classList.contains('logged');
+  const now = new Date();
+  const week = WEEK.map(([d, st]) => `${d}: ${st}`).join(', ');
+  const modes = ALL_MODES.map(m => `- ${m.title.join(' ')} (${m.cat}, ${m.dur}, massage ${m.level}/5, ${m.oil}): ${m.when.join(' ')}`).join('\n');
+  return [
+    `User: Nana. Local time: ${now.toLocaleString('en-US', { weekday: 'long', hour: 'numeric', minute: '2-digit' })}.`,
+    `Mood today: ${mood.getAttribute('aria-valuetext')} (${mood.getAttribute('aria-valuenow')}/100 from unpleasant to pleasant)${logged ? ', logged' : ', not logged yet'}.`,
+    'Hair status: oiliness 82% (slightly high), hydration 65% (balanced).',
+    `Rest Calendar this week: ${week}.`,
+    `Device: OASIS 01 connected, capsule loaded, battery 82%.`,
+    bookmarks.size ? `Bookmarked modes: ${ALL_MODES.filter(m => bookmarks.has(m.id)).map(m => m.title.join(' ')).join(', ')}.` : '',
+    `Rest modes available:\n${modes}`,
+  ].filter(Boolean).join('\n');
+}
+
+function addMsg(role, text = '') {
+  const el = document.createElement('div');
+  el.className = `msg ${role}`; el.textContent = text;
+  chatLog.appendChild(el); chatLog.scrollTop = chatLog.scrollHeight;
+  return el;
+}
+
+async function sendChat(text) {
+  text = text.trim();
+  if (!text || chat.busy) return;
+  document.getElementById('agent').classList.add('chatting');
+  chat.busy = true; sendBtn.disabled = true; chatInput.value = '';
+  addMsg('user', text);
+  chat.history.push({ role: 'user', content: text });
+  const bubble = addMsg('agent');
+  bubble.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>';
+
+  let reply = '';
+  try {
+    if (location.protocol === 'file:') throw new Error('Open the prototype through the server to chat: run "npm start", then visit http://localhost:3000');
+    const res = await fetch('/api/chat', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages: chat.history, context: appContext() }),
+    });
+    if (!res.ok) {
+      let msg = `Server error (${res.status}).`;
+      try { msg = (await res.json()).error || msg; } catch {}
+      throw new Error(msg);
+    }
+    const reader = res.body.getReader(), dec = new TextDecoder();
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      reply += dec.decode(value, { stream: true });
+      bubble.textContent = reply; chatLog.scrollTop = chatLog.scrollHeight;
+    }
+    reply = reply.trim();
+    if (!reply) throw new Error('No reply came back. Please try again.');
+    chat.history.push({ role: 'assistant', content: reply });
+  } catch (err) {
+    bubble.remove();
+    chat.history.pop();                        // drop the unanswered user turn so history stays alternating
+    addMsg('note', err.message || 'Something went wrong.');
+  } finally {
+    chat.busy = false; sendBtn.disabled = false;
+  }
+}
+document.getElementById('composer').addEventListener('submit', e => { e.preventDefault(); sendChat(chatInput.value); });
+document.getElementById('planChip').addEventListener('click', () => sendChat('Can you help me plan my rest for today?'));
