@@ -39,7 +39,7 @@ document.querySelectorAll('.bottom-nav').forEach(nav => {
   const items = [['home', 'Home'], ['rest', 'Rest'], ['my', 'My']];
   nav.innerHTML = items.map(([id, label]) => {
     const on = nav.dataset.active === id;
-    return `<button class="nav-item${on ? ' active' : ''}" ${id !== 'my' ? `data-go="${id}"` : ''}>
+    return `<button class="nav-item${on ? ' active' : ''}" data-go="${id}">
       <img class="dot" src="assets/${on ? 'nav-dot-a' : 'nav-dot-b'}.svg" width="4" height="4" alt=""><span>${label}</span></button>`;
   }).join('');
 });
@@ -88,6 +88,27 @@ document.getElementById('moodLog').addEventListener('click', () => document.getE
 const WEEK = [['M', 'none'], ['T', 'rested'], ['W', 'rested'], ['T', 'none'], ['F', 'none'], ['S', 'today'], ['S', 'planned']];
 document.getElementById('weekDays').innerHTML = WEEK.map(([d, st]) =>
   `<div class="day${st === 'today' ? ' today' : ''}"><span>${d}</span><img src="assets/check-${st}.svg" width="40" height="40" alt="${st}"></div>`).join('');
+
+/* ---------- MY: capsule carousel + switches ---------- */
+// MY/Capsule Carousel: 3 visible, < > slide one step, arrow disabled at each end. bars = filled of 6 (bottom-up)
+const CAPSULES = [['01', 1], ['02', 3], ['03', 4], ['Deep Care', 4], ['Deep Care', 3], ['Refresh', 1]];
+const capRow = document.getElementById('capRow');
+capRow.innerHTML = CAPSULES.map(([name, n]) => `<button class="capsule">
+  <div class="gauge">${[6, 5, 4, 3, 2, 1].map(b => `<i${b <= n ? ' class="on"' : ''}></i>`).join('')}</div>
+  <span class="chip"><span>${name}</span></span></button>`).join('');
+const capPrev = document.getElementById('capPrev'), capNext = document.getElementById('capNext');
+let capIdx = 0;
+function capLayout() {
+  const max = CAPSULES.length - 3;
+  capIdx = Math.max(0, Math.min(max, capIdx));
+  capRow.style.transform = `translateX(${-capIdx * 107}px)`;
+  capPrev.disabled = capIdx === 0; capNext.disabled = capIdx === max;
+}
+capPrev.addEventListener('click', () => { capIdx--; capLayout(); });
+capNext.addEventListener('click', () => { capIdx++; capLayout(); });
+capLayout();
+document.querySelectorAll('#my .switch').forEach(sw => sw.addEventListener('click', () =>
+  sw.setAttribute('aria-checked', sw.getAttribute('aria-checked') === 'true' ? 'false' : 'true')));
 
 /* ---------- Splash → Welcome ---------- */
 requestAnimationFrame(() => setTimeout(() => document.getElementById('splash').classList.add('lit'), 200));
@@ -308,7 +329,7 @@ function fit() {
 }
 window.addEventListener('resize', fit); fit();
 
-/* ---------- Deep links: #welcome #home #rest #sheet #timer #paused #summary ---------- */
+/* ---------- Deep links: #welcome #home #rest #my #sheet #timer #paused #summary ---------- */
 function deepLink() {
   const h = location.hash.slice(1); if (!h) return;
   clearTimeout(splashTimer);

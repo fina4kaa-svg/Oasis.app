@@ -65,7 +65,7 @@
                     <p>Hair status</p>
                     <button aria-label="Info"><img src="assets/info.svg" width="23" height="23" alt=""></button>
                   </div>
-                  <button class="profile" aria-label="Profile"><img src="assets/profile.png" width="45" height="45" alt="Nana"></button>
+                  <button class="profile" aria-label="Profile" data-go="my"><img src="assets/profile.png" width="45" height="45" alt="Nana"></button>
                 </div>
                 <div class="hair-cards"><div class="metric-row" data-cards="oiliness,hydration"></div></div>
                 <button class="btn-link"><span class="btn-label"><span>see more</span><img src="assets/caret-right.svg" width="14" height="14" alt=""></span></button>
@@ -180,6 +180,72 @@
             </div>
           </div>
         </div>
+      </section>
+
+      <!-- ============ MY ============ -->
+      <section class="screen" id="my" aria-label="My page">
+        <div class="scroll">
+          <div class="my-content">
+            <div class="my-top">
+              <div class="my-profile">
+                <div class="my-photo"><img src="assets/my-profile.png" width="96" height="96" alt="Nana Kim"></div>
+                <div class="my-name"><p>Nana Kim</p><button class="my-edit">edit</button></div>
+                <div class="my-id"><p class="handle">@nana1004</p><p class="since">with OASIS since Sep 2026</p></div>
+              </div>
+              <div class="my-cards">
+                <button class="my-card status">
+                  <div class="my-card-bg" aria-hidden="true"><img src="assets/my-device.png" alt=""></div>
+                  <div class="heading"><b>Device Status</b><small>connected</small></div>
+                  <div class="reading"><p class="value">82</p><span class="unit">%</span></div>
+                </button>
+                <button class="my-card report">
+                  <div class="my-card-bg" aria-hidden="true"><img src="assets/my-report.png" alt=""></div>
+                  <div class="heading"><b>Report Archive</b><small>connected</small></div>
+                  <div class="reading"><p class="value">5</p><span class="unit">pages</span></div>
+                </button>
+              </div>
+            </div>
+
+            <div class="my-sections">
+              <div class="capsules">
+                <h3>In your Oasis</h3>
+                <div class="capsule-carousel">
+                  <button class="cap-arrow prev" id="capPrev" aria-label="Previous capsules"><img src="assets/caret-right-20.svg" width="20" height="20" alt=""></button>
+                  <div class="cap-viewport"><div class="cap-row" id="capRow"></div></div>
+                  <button class="cap-arrow next" id="capNext" aria-label="Next capsules"><img src="assets/caret-right-20.svg" width="20" height="20" alt=""></button>
+                </div>
+              </div>
+
+              <div class="settings">
+                <p class="settings-label">DEVICE SETTINGS</p>
+                <div class="settings-list">
+                  <button class="setting-row"><span class="label">Device connection</span><span class="value">Connected</span><img src="assets/caret-right-16.svg" width="16" height="16" alt=""></button>
+                  <button class="setting-row"><span class="label">Massage intensity</span><span class="value">Level 3</span><img src="assets/caret-right-16.svg" width="16" height="16" alt=""></button>
+                  <button class="setting-row"><span class="label">LED brightness</span><span class="value">Soft</span><img src="assets/caret-right-16.svg" width="16" height="16" alt=""></button>
+                  <div class="setting-row"><span class="label" id="lblReminders">Session reminders</span><button class="switch" role="switch" aria-checked="false" aria-labelledby="lblReminders"><span class="knob"></span><span class="on">ON</span><span class="off">OFF</span></button></div>
+                  <div class="setting-row"><span class="label" id="lblReorder">Capsule auto-reorder</span><button class="switch" role="switch" aria-checked="false" aria-labelledby="lblReorder"><span class="knob"></span><span class="on">ON</span><span class="off">OFF</span></button></div>
+                  <button class="setting-row"><span class="label">Firmware</span><span class="value">v1.4.2</span><img src="assets/caret-right-16.svg" width="16" height="16" alt=""></button>
+                </div>
+              </div>
+
+              <div class="settings account">
+                <p class="settings-label">ACCOUNT</p>
+                <div class="settings-list">
+                  <button class="setting-row"><span class="label">Linked apps</span><span class="value">2</span><img src="assets/caret-right-16.svg" width="16" height="16" alt=""></button>
+                  <button class="setting-row"><span class="label">Notifications</span><span class="value">On</span><img src="assets/caret-right-16.svg" width="16" height="16" alt=""></button>
+                  <button class="setting-row"><span class="label">Privacy</span><img src="assets/caret-right-16.svg" width="16" height="16" alt=""></button>
+                  <button class="setting-row"><span class="label">Help &amp; support</span><img src="assets/caret-right-16.svg" width="16" height="16" alt=""></button>
+                  <button class="setting-row" data-go="welcome"><span class="label">Log out</span><img src="assets/caret-right-16.svg" width="16" height="16" alt=""></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="top-fade"></div>
+        <header class="home-header"><div class="brand"><img src="assets/logo-header.svg" width="70" height="30.471" alt="ÓASIS"></div><button class="agent-btn" aria-label="Open OASIS agent"><img src="assets/agent-icon.svg" width="40" height="40" alt=""></button></header>
+        <div class="status-bar"><span class="clock">9:41</span><div class="indicators"><img src="assets/signal-white.svg" width="19.971" height="12" alt=""><img src="assets/wifi-white.svg" width="17" height="12.5" alt=""><img src="assets/battery-white.svg" width="27.33" height="13" alt=""></div></div>
+        <div class="bottom-fade"></div>
+        <nav class="bottom-nav" data-active="my"></nav>
       </section>
 
       <!-- ============ REST TIMER ============ -->
