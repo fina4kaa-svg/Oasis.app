@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#030200">
+  <title>ÓASIS Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600&family=Tinos:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="stage" id="stage">
+    <div class="device" id="device">
+
+      <!-- ============ SPLASH ============ -->
+      <section class="screen active" id="splash" aria-label="Splash">
+        <div class="brand-center"><img src="assets/logo-large.svg" width="165.521" height="75" alt="ÓASIS"></div>
+        <div class="bottom-fade plain"></div>
+        <div class="status-bar"><span class="clock">9:41</span><div class="indicators"><img src="assets/signal-white.svg" width="19.971" height="12" alt=""><img src="assets/wifi-white.svg" width="17" height="12.5" alt=""><img src="assets/battery-white.svg" width="27.33" height="13" alt=""></div></div>
+      </section>
+
+      <!-- ============ LANDING PAGE (After Login) ============ -->
+      <!-- Background = CSS gradients + blurred vector ellipse (no raster photo) -->
+      <section class="screen" id="welcome" aria-label="Landing">
+        <div class="landing-orb" aria-hidden="true">
+          <div class="orb-rot"><img src="assets/landing-ellipse.svg" width="1206.4" height="1456.4" alt=""></div>
+        </div>
+        <div class="brand-center landing-logo"><img src="assets/logo-landing.svg" width="165.521" height="72.051" alt="ÓASIS"></div>
+        <div class="bottom-fade plain"></div>
+        <div class="welcome-msg">
+          <div class="greeting">
+            <p class="greeting-title">Good evening, Nana.</p>
+            <div class="greeting-body"><p>Welcome back.</p><p>Your evening rest is ready.</p></div>
+          </div>
+          <button class="btn-outline" data-go="home">
+            <span class="btn-label"><span>continue</span><img src="assets/caret-right.svg" width="14" height="14" alt=""></span>
+          </button>
+        </div>
+        <div class="status-bar"><span class="clock">9:41</span><div class="indicators"><img src="assets/signal-white.svg" width="19.971" height="12" alt=""><img src="assets/wifi-white.svg" width="17" height="12.5" alt=""><img src="assets/battery-white.svg" width="27.33" height="13" alt=""></div></div>
+      </section>
+
+      <!-- ============ HOME ============ -->
+      <section class="screen" id="home" aria-label="Home">
+        <div class="scroll">
+          <div class="home-content">
+            <div class="weekly">
+              <!-- Background = CSS gradients + blurred vector ellipse (same approach as the landing page) -->
+              <div class="weekly-orb" aria-hidden="true"><div class="orb-rot"><img src="assets/weekly-ellipse.svg" width="481.4" height="753.4" alt=""></div></div>
+              <div class="weekly-inner">
+                <div class="msg-content">
+                  <div class="weekly-title"><p>Weekly report</p><p>is <i>here</i>.</p></div>
+                  <div class="body-13"><p>Good job getting to bed on time, Nana.</p><p>It helped you score higher than tuesday.</p></div>
+                </div>
+                <button class="btn-outline"><span class="btn-label"><span>see more</span><img src="assets/caret-right.svg" width="14" height="14" alt=""></span></button>
+              </div>
+              <div class="shade"></div>
+            </div>
+
+            <div class="hair">
+              <div class="hair-metrics">
+                <div class="hair-head">
+                  <div class="hair-title">
+                    <p>Hair status</p>
+                    <button aria-label="Info"><img src="assets/info.svg" width="23" height="23" alt=""></button>
+                  </div>
+                  <button class="profile" aria-label="Profile"><img src="assets/profile.png" width="45" height="45" alt="Nana"></button>
+                </div>
+                <div class="hair-cards"><div class="metric-row" data-cards="oiliness,hydration"></div></div>
+                <button class="btn-link"><span class="btn-label"><span>see more</span><img src="assets/caret-right.svg" width="14" height="14" alt=""></span></button>
+              </div>
+
+              <div class="mood" id="mood">
+                <h3>How are you <b>feeling today</b>?</h3>
+                <div class="mood-selector">
+                  <div class="mood-scale" id="moodScale" role="slider" tabindex="0" aria-label="How are you feeling today" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="Neutral">
+                    <div class="mood-track">
+                      <div class="mood-slide" id="moodSlide"><div class="unpleasant"></div><div class="pleasant"></div></div>
+                    </div>
+                    <div class="mood-indicator" id="moodIndicator"></div>
+                    <div class="mood-labels"><span>UNPLEASANT</span><span>PLEASANT</span></div>
+                  </div>
+                  <button class="btn-log" id="moodLog"><span class="btn-label"><span>log your response</span></span></button>
+                </div>
+                <div class="mood-logged" aria-live="polite">
+                  <p class="confirm"><img src="assets/dot-logged.svg" width="6" height="6" alt="">Your stress has been logged.</p>
+                  <p class="note">Thanks, Nana. I’ll keep this in mind for tonight’s rest.</p>
+                </div>
+              </div>
+
+              <div class="rest-cal">
+                <h3>Rest Calendar</h3>
+                <div class="week">
+                  <p class="week-head">This Week</p>
+                  <div class="days" id="weekDays"></div>
+                </div>
+                <div class="cal-foot">
+                  <div class="legend">
+                    <span><img src="assets/dot-rested.svg" width="5" height="5" alt="">rested</span>
+                    <span><img src="assets/dot-planned.svg" width="5" height="5" alt="">planned</span>
+                  </div>
+                  <button class="btn-link"><span class="btn-label"><span>plan my week</span><img src="assets/caret-right.svg" width="14" height="14" alt=""></span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <header class="home-header"><div class="brand"><img src="assets/logo-header.svg" width="70" height="30.471" alt="ÓASIS"></div><button class="agent-btn" aria-label="Open OASIS agent"><img src="assets/agent-icon.svg" width="40" height="40" alt=""></button></header>
+        <div class="status-bar"><span class="clock">9:41</span><div class="indicators"><img src="assets/signal-white.svg" width="19.971" height="12" alt=""><img src="assets/wifi-white.svg" width="17" height="12.5" alt=""><img src="assets/battery-white.svg" width="27.33" height="13" alt=""></div></div>
+        <div class="bottom-fade"></div>
+        <nav class="bottom-nav" data-active="home"></nav>
+      </section>
+
+      <!-- ============ REST MAIN ============ -->
+      <section class="screen" id="rest" aria-label="Rest">
+        <div class="tabs-fade"></div>
+        <div class="rest-body">
+          <div class="feed-header">
+            <div class="tabs" id="tabs">
+              <button class="chip active"><span>for you</span></button>
+              <button class="chip"><span>hobby</span></button>
+              <button class="chip"><span>deep care</span></button>
+              <button class="chip"><span>Refresh</span></button>
+              <button class="chip"><span>etc.</span></button>
+            </div>
+            <button class="search" aria-label="Search"><img src="assets/search.svg" width="32.667" height="32.667" alt=""></button>
+          </div>
+          <div class="carousel" id="carousel"></div>
+        </div>
+        <header class="app-header"><div class="row"><img src="assets/logo.svg" width="69.881" height="31.664" alt="ÓASIS"><button aria-label="Menu"><img src="assets/menu.svg" width="24" height="24" alt=""></button></div></header>
+        <div class="status-bar"><span class="clock">9:41</span><div class="indicators"><img src="assets/signal-white.svg" width="19.971" height="12" alt=""><img src="assets/wifi-white.svg" width="17" height="12.5" alt=""><img src="assets/battery-white.svg" width="27.33" height="13" alt=""></div></div>
+        <div class="bottom-fade"></div>
+        <nav class="bottom-nav" data-active="rest"></nav>
+
+        <!-- Mode description sheet -->
+        <div class="sheet-backdrop" id="sheetBackdrop"></div>
+        <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Mode description">
+          <div class="mode-sheet">
+            <img class="mode-bg" id="sheetImg" src="assets/mode-spa.png" alt="">
+            <div class="grabber" id="sheetGrabber" role="button" aria-label="Close"></div>
+            <div class="mode-body">
+              <div class="mode-head">
+                <h2 class="mode-title" id="sheetTitle">Evening spa <i>day</i></h2>
+                <p class="mode-dur" id="sheetDur">1h 20m</p>
+              </div>
+              <div class="session-panel">
+                <div class="sp-block">
+                  <p class="sp-label">USE IT WHEN</p>
+                  <div class="sp-text" id="sheetWhen"></div>
+                </div>
+                <div class="sp-block sp-intensity">
+                  <div class="sp-row"><p class="sp-label">MASSAGE INTENSITY</p><p class="sp-value" id="sheetLevel">Level 3 / 5</p></div>
+                  <img class="intensity-bar" id="sheetBar" src="assets/intensity-3.svg" width="302" height="15" alt="">
+                </div>
+                <div class="sp-block product">
+                  <p class="sp-label">PRODUCT IN USE</p>
+                  <div class="product-row">
+                    <div class="thumb"><img src="assets/product-oil.png" alt=""></div>
+                    <p class="product-name" id="sheetOil">Oil 01</p>
+                    <button class="btn-link"><span class="btn-label"><span>change</span><img src="assets/caret-right.svg" width="14" height="14" alt=""></span></button>
+                  </div>
+                </div>
+                <div class="sp-block product">
+                  <p class="sp-label">PRODUCT IN USE</p>
+                  <div class="sp-row">
+                    <div class="device-ready"><p class="product-name">OASIS 01 is ready</p><p class="sp-label">Connected · capsule loaded</p></div>
+                    <p class="sp-value">Battery 82%</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="action-bar">
+              <button class="bookmark-btn" id="bookmark" aria-label="Bookmark" aria-pressed="false">
+                <img class="bm-false" src="assets/bookmark.svg" width="21" height="21" alt="">
+                <img class="bm-true" src="assets/bookmark-filled.svg" width="21" height="21" alt="">
+                <img class="bm-pressing" src="assets/bookmark-pressing.svg" width="21" height="21" alt="">
+              </button>
+              <button class="btn-outline" id="startSession"><span class="btn-label"><span>start</span><img src="assets/caret-right.svg" width="14" height="14" alt=""></span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ REST TIMER ============ -->
+      <section class="screen" id="timer" aria-label="Rest timer">
+        <div class="hourglass">
+          <div class="beam bottom"><div class="box"><div class="shape" id="beamBottom"></div></div></div>
+          <div class="beam top"><div class="box"><div class="shape" id="beamTop"></div></div></div>
+        </div>
+        <div class="timer-block">
+          <div class="timer-digits" id="timerDigits" title="Double-click to toggle 60× demo speed">00:00</div>
+          <p class="timer-of" id="timerOf">out of 01:20:00</p>
+        </div>
+        <span class="speed-badge" id="speedBadge">60× demo speed</span>
+        <div class="session-controls"><span class="chip active"><span id="timerChip">Spa day</span></span></div>
+        <div class="session-actions">
+          <button class="round-btn" id="pauseBtn" aria-label="Pause"><img id="pauseIcon" src="assets/pause.svg" width="21.255" height="21.255" alt=""></button>
+          <button class="btn-outline" id="endSession"><span class="btn-label"><span>end session</span><img src="assets/caret-right.svg" width="14" height="14" alt=""></span></button>
+        </div>
+        <header class="app-header"><div class="row"><img src="assets/logo.svg" width="69.881" height="31.664" alt="ÓASIS"><button aria-label="Menu"><img src="assets/menu.svg" width="24" height="24" alt=""></button></div></header>
+        <div class="status-bar beige"><span class="clock">9:41</span><div class="indicators"><img src="assets/signal-beige.svg" width="19.971" height="12" alt=""><img src="assets/wifi-beige.svg" width="17" height="12.5" alt=""><img src="assets/battery-beige.svg" width="27.33" height="13" alt=""></div></div>
+      </section>
+
+      <!-- ============ REST SUMMARY ============ -->
+      <section class="screen" id="summary" aria-label="Session summary">
+        <div class="scroll">
+          <div class="summary-content">
+            <div class="beam top" style="top:0"><div class="box"><div class="shape" style="animation:none"></div></div></div>
+            <div class="summary-stack">
+              <div class="care-message">
+                <h2>Session <i>Summary</i></h2>
+                <span class="chip"><span id="summaryChip">Spa day</span></span>
+              </div>
+              <div class="total">
+                <p class="big" id="summaryTime">01:20:00</p>
+                <p class="caption">HOUR / MIN / SEC</p>
+              </div>
+              <div class="summary-cards">
+                <div class="metric-row" data-cards="oiliness,hydration"></div>
+                <div data-cards="massage"></div>
+                <div class="metric-row" data-cards="scalp,led"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <header class="app-header"><div class="row"><img src="assets/logo.svg" width="69.881" height="31.664" alt="ÓASIS"><button aria-label="Menu"><img src="assets/menu.svg" width="24" height="24" alt=""></button></div></header>
+        <div class="status-bar beige"><span class="clock">9:41</span><div class="indicators"><img src="assets/signal-beige.svg" width="19.971" height="12" alt=""><img src="assets/wifi-beige.svg" width="17" height="12.5" alt=""><img src="assets/battery-beige.svg" width="27.33" height="13" alt=""></div></div>
+        <div class="bottom-fade tall"></div>
+        <nav class="bottom-nav" data-active=""></nav>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

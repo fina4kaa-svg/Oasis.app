@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="302" height="15" viewBox="0 0 302 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Massage Intensity Bar">
+<rect id="Intensity Bar" width="302" height="8" rx="4" fill="url(#paint0_linear_0_72)"/>
+<path id="Marker" d="M170 4L176.062 12.25H163.938L170 4Z" fill="#F2E7DA"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_72" x1="302" y1="4" x2="0" y2="4" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F2E7DA" stop-opacity="0.2"/>
+<stop offset="0.543269" stop-color="#F2A63C" stop-opacity="0.34"/>
+<stop offset="1" stop-color="#F2A63C"/>
+</linearGradient>
+</defs>
+</svg>
