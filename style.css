@@ -37,7 +37,8 @@ img { display: block; }
 ::-webkit-scrollbar { display: none; }
 
 /* ---------- Device frame ---------- */
-.stage { width: 402px; height: var(--h, 874px); transform-origin: center; flex: none; }
+/* Positioned from the top-left corner; script.js sets translate + scale so it lands exactly centered */
+.stage { position: fixed; left: 0; top: 0; width: 402px; height: var(--h, 874px); transform-origin: 0 0; }
 .device {
   position: relative; width: 402px; height: var(--h, 874px); overflow: hidden; overflow: clip;
   background: var(--black); border-radius: 44px;
@@ -70,24 +71,42 @@ body.phone { background: var(--black); touch-action: manipulation; overscroll-be
   position: absolute; top: 0; left: 0; width: 402px; padding: 40px 24px 0; z-index: 15; pointer-events: none;
 }
 .app-header .row { display: flex; height: 44px; align-items: flex-end; justify-content: space-between; }
+/* Header backdrop: appears once the page is scrolled, so content passing underneath doesn't clash with the menu.
+   Full blur behind the header, then fades out smoothly below it. */
+.home-header::before, .app-header::before {
+  content: ""; position: absolute; left: 0; top: 0; width: 100%; height: calc(100% + 60px); z-index: -1;
+  background: rgba(3,2,0,.92); /* near-black behind the menu */
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, rgba(0,0,0,.6) 82%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 0%, #000 62%, rgba(0,0,0,.6) 82%, transparent 100%);
+  opacity: 0; transition: opacity .3s ease; pointer-events: none;
+}
+.screen.scrolled .home-header::before, .screen.scrolled .app-header::before { opacity: 1; }
 .app-header button { pointer-events: auto; }
 .logo-btn { display: block; cursor: pointer; }
 
 /* ---------- Bottom fade + nav ---------- */
 .bottom-fade {
   position: absolute; left: 0; bottom: 0; width: 402px; height: 104px; z-index: 10; pointer-events: none;
-  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
 }
-.bottom-fade.tall { height: 136px; backdrop-filter: none; -webkit-backdrop-filter: none; }
-/* Session Summary: blur fades in from the top instead of starting at a hard edge */
-.bottom-fade.tall::before { z-index: 1; }
+/* Blur layer: full strength over the whole bar (as before), plus a 40px lead-in above it
+   where the blur grows from 0, so there's no hard line at the top */
+.bottom-fade::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; top: -40px;
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.3) 14px, rgba(0,0,0,.75) 28px, #000 40px);
+          mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.3) 14px, rgba(0,0,0,.75) 28px, #000 40px);
+}
+.bottom-fade.tall { height: 136px; }
+/* Session Summary keeps its original soft blur (fades in inside its own 136px) */
 .bottom-fade.tall::after {
-  content: ""; position: absolute; inset: 0;
-  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  top: 0; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.6) 30%, #000 60%);
           mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.6) 30%, #000 60%);
 }
-.bottom-fade.plain { backdrop-filter: none; -webkit-backdrop-filter: none; }
+.bottom-fade.plain::after { display: none; }
+/* Dark gradient sits above the blur layer */
+.bottom-fade::before { z-index: 1; }
 .bottom-fade::before {
   content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 143px;
   background: linear-gradient(to bottom, rgba(3,2,0,0) 0%, rgba(3,2,0,.5) 56.731%, var(--black) 95.192%);
@@ -136,7 +155,9 @@ body.phone { background: var(--black); touch-action: manipulation; overscroll-be
   transform: translate(-50%, -50%); transition: top .9s cubic-bezier(.2,.7,.2,1), opacity 1s ease;
 }
 .brand-center img { width: 165.521px; height: 75px; }
-#splash .brand-center { top: calc(50% - 25.5px); opacity: 0; }
+/* Same spot and size as the Landing logo, so it doesn't jump when the Landing appears */
+#splash .brand-center { top: calc(50% - 49.5px); left: calc(50% - .24px); opacity: 0; }
+#splash .brand-center img { height: 72.051px; }
 #splash.lit .brand-center { opacity: 1; }
 
 .bg-photo { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
@@ -216,7 +237,8 @@ body.phone { background: var(--black); touch-action: manipulation; overscroll-be
 .mood-slide .unpleasant { position: absolute; left: 0; top: 0; width: 319px; height: 54px; border-radius: 10px; background: linear-gradient(to right, rgba(242,231,218,.3), rgba(140,134,126,.15)); }
 .mood-slide .pleasant {
   position: absolute; left: 331px; top: 0; width: 319px; height: 54px; border-radius: 10px;
-  background: url("data:image/svg+xml;utf8,<svg viewBox='0 0 319 54' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(18.378 5.1655e-8 -8.7441e-9 3.111 173.5 27)'><stop stop-color='rgba(44,19,3,1)' offset='0'/><stop stop-color='rgba(44,19,3,0.5)' offset='0.77386'/><stop stop-color='rgba(44,19,3,0)' offset='0.99038'/></radialGradient></defs></svg>"), linear-gradient(90deg, rgba(221,98,25,.4) 0%, rgba(221,98,25,.9) 100%);
+  /* Linear, mirroring the grey "unpleasant" side: bright at the outer (right) end → dimmer toward the middle */
+  background: linear-gradient(to left, rgba(221,98,25,.55), rgba(140,62,16,.3)); /* tuned so it reads as bright as the grey side */
 }
 .mood-indicator { position: absolute; left: 168px; margin-left: -1.5px; top: 7px; transition: left .25s cubic-bezier(.22,.8,.25,1); width: 3px; height: 40px; border-radius: 4px; background: var(--beige); pointer-events: none; }
 .btn-log {
@@ -306,9 +328,15 @@ body.phone { background: var(--black); touch-action: manipulation; overscroll-be
 .feed-header { display: flex; align-items: center; justify-content: space-between; width: 370px; padding-top: 32px; }
 .tabs { display: flex; gap: 6px; width: 314px; height: 40px; align-items: center; overflow-x: auto; scrollbar-width: none; }
 .tabs-fade {
-  position: absolute; left: calc(75% + 3.5px); top: 140px; width: 25px; height: 36px; z-index: 2; pointer-events: none;
+  position: absolute; left: calc(75% + 3.5px); top: 137px; width: 25px; height: 38px; z-index: 2; pointer-events: none; /* same top/height as the chips */
   background: linear-gradient(to right, rgba(3,2,0,0) 6.25%, var(--black));
+}
+/* Blur grows from 0 at the left edge, so the fade has no visible start line */
+.tabs-fade::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
   backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.5) 40%, #000 80%);
+          mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.5) 40%, #000 80%);
 }
 .search { width: 32.667px; height: 32.667px; }
 .search img { width: 32.667px; height: 32.667px; }

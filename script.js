@@ -319,10 +319,17 @@ function toggleSpeed() {
 document.getElementById('timerDigits').addEventListener('dblclick', toggleSpeed);
 document.addEventListener('keydown', e => { if (e.key === 'f' || e.key === 'F') toggleSpeed(); if (e.key === 'Escape') closeSheet(); });
 
+/* ---------- Header blur once a page is scrolled ---------- */
+document.querySelectorAll('.screen .scroll').forEach(el => {
+  const screen = el.closest('.screen');
+  el.addEventListener('scroll', () => screen.classList.toggle('scrolled', el.scrollTop > 4), { passive: true });
+});
+
 /* ---------- Fit device to viewport ---------- */
 let scale = 1;
 const stage = document.getElementById('stage');
-const MIN_PHONE_H = 800; // shorter than this (e.g. Safari with its toolbars) → shrink the whole 402×874 design instead
+const MIN_PHONE_H = 800; // in a Safari tab shorter than this (toolbars) → shrink the whole 402×874 design instead
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 function fit() {
   const vw = window.innerWidth, vh = window.innerHeight, phone = vw <= 500;
   stage.classList.toggle('bare', phone);
@@ -332,12 +339,14 @@ function fit() {
     // Fill the phone: width matches the screen, height stretches to whatever the screen has
     scale = vw / 402;
     h = vh / scale;
-    if (h < MIN_PHONE_H) { scale = Math.min(vw / 402, vh / 874); h = 874; }
+    if (h < MIN_PHONE_H && !standalone) { scale = Math.min(vw / 402, vh / 874); h = 874; }
   } else {
     scale = Math.min(1, (vw - 48) / 402, (vh - 48) / 874);
   }
+  // Center exactly (any leftover space is split evenly)
+  const x = (vw - 402 * scale) / 2, y = (vh - h * scale) / 2;
   stage.style.setProperty('--h', `${h}px`);
-  stage.style.transform = `scale(${scale})`;
+  stage.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
 }
 window.addEventListener('resize', fit); fit();
 
