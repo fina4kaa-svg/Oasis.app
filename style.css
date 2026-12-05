@@ -37,9 +37,9 @@ img { display: block; }
 ::-webkit-scrollbar { display: none; }
 
 /* ---------- Device frame ---------- */
-.stage { width: 402px; height: 874px; transform-origin: center; flex: none; }
+.stage { width: 402px; height: var(--h, 874px); transform-origin: center; flex: none; }
 .device {
-  position: relative; width: 402px; height: 874px; overflow: hidden; overflow: clip;
+  position: relative; width: 402px; height: var(--h, 874px); overflow: hidden; overflow: clip;
   background: var(--black); border-radius: 44px;
   box-shadow: 0 0 0 10px #0b0a09, 0 0 0 11px #2a2724, 0 40px 80px rgba(0,0,0,.5);
 }
@@ -332,7 +332,7 @@ body.phone { background: var(--black); touch-action: manipulation; overscroll-be
 /* Mode description sheet */
 .sheet-backdrop { position: absolute; inset: 0; z-index: 30; background: rgba(3,2,0,.55); opacity: 0; pointer-events: none; transition: opacity .35s ease; }
 .sheet {
-  position: absolute; left: 0; top: 0; width: 402px; height: 874px; z-index: 31; pointer-events: none;
+  position: absolute; left: 0; top: 0; width: 402px; height: 100%; z-index: 31; pointer-events: none;
   transform: translateY(100%); transition: transform .5s cubic-bezier(.22,.8,.25,1);
 }
 .sheet.open { transform: translateY(0); pointer-events: auto; }
@@ -408,7 +408,7 @@ body.phone { background: var(--black); touch-action: manipulation; overscroll-be
 .speed-badge.on { opacity: 1; }
 
 /* ---------- Summary ---------- */
-.summary-content { position: relative; min-height: 874px; padding-top: 171px; padding-bottom: 120px; }
+.summary-content { position: relative; min-height: var(--h, 874px); padding-top: 171px; padding-bottom: 120px; }
 .summary-content .beam.top { position: absolute; }
 .summary-stack { position: relative; display: flex; flex-direction: column; align-items: center; gap: 25px; width: 402px; }
 .care-message { display: flex; flex-direction: column; align-items: center; gap: 16px; padding-bottom: 72px; }
@@ -559,7 +559,7 @@ body.phone { background: var(--black); touch-action: manipulation; overscroll-be
 @keyframes typing { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
 
 .composer-sheet {
-  position: absolute; left: -1px; top: 704px; width: 403px; padding-bottom: 56px; z-index: 5;
+  position: absolute; left: -1px; bottom: 0; min-height: 170px; width: 403px; padding-bottom: 56px; z-index: 5;
   display: flex; flex-direction: column; align-items: center;
   background: var(--beige-08); border-radius: 30px 30px 0 0;
 }

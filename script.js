@@ -322,12 +322,21 @@ document.addEventListener('keydown', e => { if (e.key === 'f' || e.key === 'F') 
 /* ---------- Fit device to viewport ---------- */
 let scale = 1;
 const stage = document.getElementById('stage');
+const MIN_PHONE_H = 800; // shorter than this (e.g. Safari with its toolbars) → shrink the whole 402×874 design instead
 function fit() {
   const vw = window.innerWidth, vh = window.innerHeight, phone = vw <= 500;
   stage.classList.toggle('bare', phone);
   document.body.classList.toggle('phone', phone);
-  const pad = phone ? 0 : 48;
-  scale = phone ? Math.min(vw / 402, vh / 874) : Math.min(1, (vw - pad) / 402, (vh - pad) / 874);
+  let h = 874;
+  if (phone) {
+    // Fill the phone: width matches the screen, height stretches to whatever the screen has
+    scale = vw / 402;
+    h = vh / scale;
+    if (h < MIN_PHONE_H) { scale = Math.min(vw / 402, vh / 874); h = 874; }
+  } else {
+    scale = Math.min(1, (vw - 48) / 402, (vh - 48) / 874);
+  }
+  stage.style.setProperty('--h', `${h}px`);
   stage.style.transform = `scale(${scale})`;
 }
 window.addEventListener('resize', fit); fit();
