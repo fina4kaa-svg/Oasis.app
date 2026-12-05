@@ -1,4 +1,4 @@
-// OASIS prototype server
+// OASIS local dev server (npm start). On Vercel, static files are served directly and /api/chat runs api/chat.js.
 // - Serves the static prototype (index.html, style.css, script.js, assets/)
 // - POST /api/chat streams a reply from Claude. The logic lives in lib/chat.js and is shared
 //   with api/chat.js, which runs the same chat on Vercel. The API key stays on the server.

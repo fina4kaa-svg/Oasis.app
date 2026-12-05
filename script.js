@@ -352,7 +352,7 @@ updateClock();
 setInterval(updateClock, 1000);
 
 
-/* ---------- Agent chat (Claude API via server.js) ---------- */
+/* ---------- Agent chat (Claude API via /api/chat) ---------- */
 const chat = { history: [], busy: false };
 const chatLog = document.getElementById('chatLog');
 const chatInput = document.getElementById('chatInput');
