@@ -135,7 +135,7 @@ body.phone { background: var(--black); touch-action: manipulation; overscroll-be
 
 .chip {
   display: inline-flex; align-items: center; justify-content: center; flex: none;
-  padding: 10px 12px; border: .6px solid var(--beige-30); border-radius: 20px;
+  padding: 9.6px 11.6px; border: 1px solid rgba(242, 231, 218, .2); /* 1px so every side snaps to the same pixel width; dimmer to keep the .6px look */ border-radius: 20px;
   font: 400 16px/normal var(--sans); letter-spacing: -.14px; color: var(--beige-60);
   text-transform: capitalize; white-space: nowrap; transition: background .2s, color .2s;
 }
