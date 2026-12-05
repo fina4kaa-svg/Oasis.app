@@ -44,6 +44,9 @@ img { display: block; }
   box-shadow: 0 0 0 10px #0b0a09, 0 0 0 11px #2a2724, 0 40px 80px rgba(0,0,0,.5);
 }
 .stage.bare .device { border-radius: 0; box-shadow: none; }
+/* On a real phone: no mock frame, no fake status bar (the phone shows its own) */
+body.phone { background: var(--black); touch-action: manipulation; overscroll-behavior: none; }
+.stage.bare .status-bar { display: none; }
 
 /* ---------- Screens ---------- */
 .screen { overflow: clip;

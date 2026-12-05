@@ -325,6 +325,7 @@ const stage = document.getElementById('stage');
 function fit() {
   const vw = window.innerWidth, vh = window.innerHeight, phone = vw <= 500;
   stage.classList.toggle('bare', phone);
+  document.body.classList.toggle('phone', phone);
   const pad = phone ? 0 : 48;
   scale = phone ? Math.min(vw / 402, vh / 874) : Math.min(1, (vw - pad) / 402, (vh - pad) / 874);
   stage.style.transform = `scale(${scale})`;
@@ -426,3 +427,8 @@ async function sendChat(text) {
 }
 document.getElementById('composer').addEventListener('submit', e => { e.preventDefault(); sendChat(chatInput.value); });
 document.getElementById('planChip').addEventListener('click', () => sendChat('Can you help me plan my rest for today?'));
+
+/* ---------- PWA: register the service worker (not on file:// or plain http) ---------- */
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
