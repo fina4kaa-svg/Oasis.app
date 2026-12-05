@@ -574,7 +574,8 @@ body.phone { background: var(--black); touch-action: manipulation; overscroll-be
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 28px); mask-image: linear-gradient(to bottom, transparent 0, #000 28px);
 }
 #agent.chatting .chat-log { opacity: 1; pointer-events: auto; }
-.msg { max-width: 86%; font: 400 15px/1.5 var(--sans); color: var(--beige); white-space: pre-wrap; overflow-wrap: anywhere; }
+/* Chat: English stays Raleway; Korean falls through to Pretendard */
+.msg { max-width: 86%; font: 400 15px/1.5 Numerals, Raleway, "Pretendard Variable", Pretendard, system-ui, sans-serif; color: var(--beige); white-space: pre-wrap; overflow-wrap: anywhere; word-break: keep-all; /* Korean wraps between words */ }
 .msg.user {
   align-self: flex-end; max-width: 78%; padding: 10px 14px; border-radius: 16px 16px 4px 16px;
   background: var(--beige-08); border: .5px solid var(--beige-16);
@@ -595,9 +596,9 @@ body.phone { background: var(--black); touch-action: manipulation; overscroll-be
 .composer-field { display: flex; align-items: center; height: 44px; padding: 0 16px; border: .5px solid var(--beige-16); border-radius: 12px; }
 .composer-field input {
   width: 100%; border: 0; outline: 0; background: none; padding: 0;
-  font: italic 400 17px/1.2 var(--serif); letter-spacing: .34px; color: var(--beige);
+  font: 400 17px/1.2 "Times New Roman", Tinos, Times, "Pretendard Variable", Pretendard, serif; /* upright, so Korean isn't slanted */ letter-spacing: .34px; color: var(--beige);
 }
-.composer-field input::placeholder { color: rgba(242,231,218,.4); }
+.composer-field input::placeholder { color: rgba(242,231,218,.4); font-style: italic; } /* the English hint stays italic as in the design */
 .composer-field:focus-within { border-color: var(--beige-30); }
 .composer-tools { display: flex; align-items: center; justify-content: space-between; }
 .ctx-chip { display: flex; align-items: center; gap: 4px; font: 400 14px/normal var(--sans); letter-spacing: -.14px; color: var(--beige-30); }
