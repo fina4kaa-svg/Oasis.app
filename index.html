@@ -178,7 +178,7 @@
                 <div class="sp-block product">
                   <p class="sp-label">PRODUCT IN USE</p>
                   <div class="product-row">
-                    <div class="thumb"><img src="assets/product-oil.png" alt=""></div>
+                    <div class="thumb"><img id="sheetOilImg" src="assets/product-oil.png" alt=""></div>
                     <p class="product-name" id="sheetOil">Oil 01</p>
                     <button class="btn-link" id="oilChange"><span class="btn-label"><span>change</span><img src="assets/caret-right.svg" width="14" height="14" alt=""></span></button>
                   </div>
@@ -231,11 +231,7 @@
             <div class="my-sections">
               <div class="capsules">
                 <h3>In your Oasis</h3>
-                <div class="capsule-carousel">
-                  <button class="cap-arrow prev" id="capPrev" aria-label="Previous capsules"><img src="assets/caret-right-20.svg" width="20" height="20" alt=""></button>
-                  <div class="cap-viewport"><div class="cap-row" id="capRow"></div></div>
-                  <button class="cap-arrow next" id="capNext" aria-label="Next capsules"><img src="assets/caret-right-20.svg" width="20" height="20" alt=""></button>
-                </div>
+                <div class="cap-row" id="capRow"></div>
               </div>
 
               <div class="settings">
@@ -318,6 +314,35 @@
         <nav class="bottom-nav" data-active=""></nav>
       </section>
 
+      <!-- ============ PRODUCT DETAIL (PDP1–3, opened from a capsule in "In your Oasis") ============ -->
+      <section class="screen" id="pdp" aria-label="Product detail">
+        <div class="scroll">
+          <div class="pdp-content">
+            <div class="pdp-image"><img class="glow" id="pdpGlow" src="assets/pdp-01.png" alt=""><img class="bottle" id="pdpImg" src="assets/pdp-01.png" alt=""></div>
+            <div class="pdp-info">
+              <h2 class="pdp-title"><span id="pdpNo">01</span> <i id="pdpName">Rosemary &amp; Peppermint</i></h2>
+              <div class="pdp-desc">
+                <div class="pdp-block"><p class="pdp-label">PRODUCT DESCRIPTION</p><p class="pdp-body" id="pdpBody"></p></div>
+                <div class="pdp-block"><p class="pdp-label">BENEFITS</p><div class="pdp-list" id="pdpBenefits"></div></div>
+                <div class="pdp-block"><p class="pdp-label">WORKS WITH</p><div class="pdp-chips" id="pdpModes"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="pdp-top-fade"></div>
+        <div class="pdp-bottom-fade"></div>
+        <div class="pdp-buy">
+          <div class="qty"><button id="qtyDown" aria-label="Fewer"><img src="assets/caret-down-16.svg" width="16" height="16" alt=""></button><span id="qtyVal">01</span><button id="qtyUp" aria-label="More"><img src="assets/caret-up-16.svg" width="16" height="16" alt=""></button></div>
+          <button class="buy-again"><span class="btn-label"><span>buy again</span><img src="assets/caret-right.svg" width="14" height="14" alt=""></span></button>
+        </div>
+        <header class="home-header agent-header">
+          <button class="back-btn" data-go="my" aria-label="Back"><img src="assets/caret-24.svg" width="24" height="24" alt=""></button>
+          <button class="brand" data-go="home" aria-label="ÓASIS – go to Home"><img src="assets/logo-header.svg" width="70" height="30.471" alt="ÓASIS"></button>
+          <button class="agent-btn" data-go="agent" aria-label="Open OASIS agent"><img src="assets/agent-icon.svg" width="40" height="40" alt=""></button>
+        </header>
+        <div class="status-bar"><span class="clock">9:41</span><div class="indicators"><img src="assets/signal-white.svg" width="19.971" height="12" alt=""><img src="assets/wifi-white.svg" width="17" height="12.5" alt=""><img src="assets/battery-white.svg" width="27.33" height="13" alt=""></div></div>
+      </section>
+
       <!-- ============ REST · CHOOSE OIL (opened from "change" on the mode sheet) ============ -->
       <section class="screen" id="oil" aria-label="Choose oil">
         <div class="oil-head">
@@ -326,9 +351,9 @@
         </div>
         <p class="oil-hint"><img src="assets/dot-hint.svg" width="6" height="6" alt="">Your scalp ran dry this week — Oil 01 suits tonight best.</p>
         <div class="oil-list" id="oilList" role="radiogroup" aria-label="Oil">
-          <button class="oil-opt" role="radio" data-oil="Oil 01"><img src="assets/oil-swatch-01.svg" width="40" height="40" alt=""><span class="oil-text"><b>Oil 01</b><span class="oil-desc">Deep Care  ·  slow, warming base</span><small>capsule 64%</small></span></button>
-          <button class="oil-opt" role="radio" data-oil="Oil 02"><img src="assets/oil-swatch-02.svg" width="40" height="40" alt=""><span class="oil-text"><b>Oil 02</b><span class="oil-desc">Deep Care  ·  calming, good before sleep</span><small>capsule 40%</small></span></button>
-          <button class="oil-opt" role="radio" data-oil="Oil 03"><img src="assets/oil-swatch-03.svg" width="40" height="40" alt=""><span class="oil-text"><span class="oil-name"><b>Oil 03</b><small class="low">12%  ·  low</small></span><span class="oil-desc">Refresh  ·  light, cooling finish</span></span></button>
+          <button class="oil-opt" role="radio" data-oil="Oil 01"><span class="oil-bottle"><img src="assets/oil-bottle-01.png" width="16" height="64" alt=""></span><span class="oil-text"><b>Oil 01</b><span class="oil-desc">Deep Care  ·  slow, warming base</span><small>capsule 64%</small></span></button>
+          <button class="oil-opt" role="radio" data-oil="Oil 02"><span class="oil-bottle"><img src="assets/oil-bottle-02.png" width="16" height="64" alt=""></span><span class="oil-text"><b>Oil 02</b><span class="oil-desc">Deep Care  ·  calming, good before sleep</span><small>capsule 40%</small></span></button>
+          <button class="oil-opt" role="radio" data-oil="Oil 03"><span class="oil-bottle"><img src="assets/oil-bottle-03.png" width="16" height="64" alt=""></span><span class="oil-text"><span class="oil-name"><b>Oil 03</b><small class="low">12%  ·  low</small></span><span class="oil-desc">Refresh  ·  light, cooling finish</span></span></button>
         </div>
         <div class="oil-cta"><button class="btn-outline" id="oilApply"><span class="btn-label"><span>apply</span><img src="assets/caret-right.svg" width="14" height="14" alt=""></span></button></div>
         <header class="home-header agent-header">

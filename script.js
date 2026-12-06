@@ -93,22 +93,41 @@ document.getElementById('weekDays').innerHTML = WEEK.map(([d, st]) =>
 
 /* ---------- MY: capsule carousel + switches ---------- */
 // MY/Capsule Carousel: 3 visible, < > slide one step, arrow disabled at each end. bars = filled of 6 (bottom-up)
-const CAPSULES = [['01', 1], ['02', 3], ['03', 4], ['Deep Care', 4], ['Deep Care', 3], ['Refresh', 1]];
+// "In your Oasis": the three capsules, each opens its product page
+const CAPSULES = [['01', 1], ['02', 3], ['03', 4]];
 const capRow = document.getElementById('capRow');
-capRow.innerHTML = CAPSULES.map(([name, n]) => `<button class="capsule">
+capRow.innerHTML = CAPSULES.map(([name, n]) => `<button class="capsule" data-pdp="${name}" aria-label="Capsule ${name}">
   <div class="gauge">${[6, 5, 4, 3, 2, 1].map(b => `<i${b <= n ? ' class="on"' : ''}></i>`).join('')}</div>
   <span class="chip"><span>${name}</span></span></button>`).join('');
-const capPrev = document.getElementById('capPrev'), capNext = document.getElementById('capNext');
-let capIdx = 0;
-function capLayout() {
-  const max = CAPSULES.length - 3;
-  capIdx = Math.max(0, Math.min(max, capIdx));
-  capRow.style.transform = `translateX(${-capIdx * 107}px)`;
-  capPrev.disabled = capIdx === 0; capNext.disabled = capIdx === max;
+
+/* ---------- Product detail (PDP1–3) ---------- */
+const PRODUCTS = {
+  '01': { name: 'Rosemary & Peppermint',
+    body: 'Rosemary wakes up circulation at the roots, while peppermint cools and clears the scalp. Together they calm itching, balance excess oil and help hair feel stronger from the root.',
+    benefits: ['Improves scalp circulation', 'Balances oil through the day', 'Cools and soothes itching', 'Supports stronger roots'],
+    modes: ['Refresh', 'Deep Care'] },
+  '02': { name: 'Camellia & Argan',
+    body: 'Camellia seals in moisture while argan nourishes dry, tight skin. Together they ease flaking, restore the scalp barrier and leave hair soft with a natural shine.',
+    benefits: ['Deeply hydrates dry scalp', 'Eases tightness and flaking', 'Restores the scalp barrier', 'Softens hair with natural shine'],
+    modes: ['Nourishing blend', 'Evening spa'] },
+  '03': { name: 'Tea Tree & Cedar',
+    body: 'Tea tree purifies the scalp and calms breakouts, while cedarwood steadies oil and grounds the senses. Together they clear buildup, refresh the roots and help reduce hair fall.',
+    benefits: ['Purifies pores and buildup', 'Calms redness and breakouts', 'Controls excess sebum', 'Helps reduce hair fall'],
+    modes: ['Air out', 'Hairfall control'] },
+};
+let qty = 1;
+const setQty = n => { qty = Math.max(1, Math.min(99, n)); document.getElementById('qtyVal').textContent = String(qty).padStart(2, '0'); };
+function openPdp(no) {
+  const p = PRODUCTS[no], $ = id => document.getElementById(id);
+  $('pdpImg').src = $('pdpGlow').src = `assets/pdp-${no}.png`;
+  $('pdpNo').textContent = no; $('pdpName').textContent = p.name; $('pdpBody').textContent = p.body;
+  $('pdpBenefits').innerHTML = p.benefits.map(b => `<p>·  ${b}</p>`).join('');
+  $('pdpModes').innerHTML = p.modes.map(m => `<span class="chip"><span>${m}</span></span>`).join('');
+  setQty(1); go('pdp');
 }
-capPrev.addEventListener('click', () => { capIdx--; capLayout(); });
-capNext.addEventListener('click', () => { capIdx++; capLayout(); });
-capLayout();
+capRow.addEventListener('click', e => { const c = e.target.closest('.capsule'); if (c) openPdp(c.dataset.pdp); });
+document.getElementById('qtyDown').addEventListener('click', () => setQty(qty - 1));
+document.getElementById('qtyUp').addEventListener('click', () => setQty(qty + 1));
 document.querySelectorAll('#my .switch').forEach(sw => sw.addEventListener('click', () =>
   sw.setAttribute('aria-checked', sw.getAttribute('aria-checked') === 'true' ? 'false' : 'true')));
 
@@ -239,9 +258,16 @@ function openSheet(m) {
   $('sheetWhen').innerHTML = m.when.map(t => `<p>${t}</p>`).join('');
   $('sheetLevel').textContent = `Level ${m.level} / 5`;
   $('sheetBar').src = `assets/intensity-${m.level}.svg`;
-  $('sheetOil').textContent = m.oil;
+  setSheetOil(m.oil);
   setBookmark(bookmarks.has(m.id));
   sheet.classList.add('open'); backdrop.classList.add('open');
+}
+// Product photo on the sheet follows the chosen oil (Oil 01–03 have renders; anything else keeps the generic photo)
+function setSheetOil(oil) {
+  const no = oil.slice(-2), img = document.getElementById('sheetOilImg'), has = ['01', '02', '03'].includes(no);
+  document.getElementById('sheetOil').textContent = oil;
+  img.src = has ? `assets/oil-bottle-${no}.png` : 'assets/product-oil.png';
+  img.classList.toggle('render', has);
 }
 function closeSheet(instant) {
   [sheet, backdrop].forEach(el => { el.classList.toggle('instant', !!instant); el.classList.remove('open'); });
@@ -289,7 +315,7 @@ oilOpts.forEach(b => b.addEventListener('click', () => markOil(b.dataset.oil)));
 document.getElementById('oilChange').addEventListener('click', () => { markOil(state.mode.oil); go('oil'); });
 document.getElementById('oilBack').addEventListener('click', () => go('rest'));
 document.getElementById('oilApply').addEventListener('click', () => {
-  if (oilPick) { state.mode.oil = oilPick; document.getElementById('sheetOil').textContent = oilPick; }
+  if (oilPick) { state.mode.oil = oilPick; setSheetOil(oilPick); }
   go('rest');
 });
 

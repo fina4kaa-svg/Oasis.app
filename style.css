@@ -399,6 +399,7 @@ body.phone { background: var(--black); touch-action: manipulation; overscroll-be
 .product-row { display: flex; align-items: center; gap: 16px; }
 .thumb { position: relative; width: 50px; height: 63px; flex: none; border-radius: 4px; overflow: hidden; background: var(--beige); }
 .thumb img { position: absolute; left: 25.86%; top: 7.59%; width: 48.28%; height: 84.31%; max-width: none; }
+.thumb img.render { left: 50%; width: auto; transform: translateX(-50%); } /* oil bottle render: keep its own proportions */
 .product-name { flex: 1 0 0; min-width: 1px; font: 500 18.5px/normal var(--sans); color: var(--beige); }
 .device-ready { display: flex; flex-direction: column; gap: 2px; white-space: nowrap; }
 .action-bar { position: relative; width: 402px; height: 97px; padding: 0 32px 24px; display: flex; justify-content: space-between; align-items: flex-start; }
@@ -501,13 +502,9 @@ body.phone { background: var(--black); touch-action: manipulation; overscroll-be
 .my-sections { display: flex; flex-direction: column; gap: 24px; width: 100%; }
 .capsules { display: flex; flex-direction: column; gap: 20px; }
 .capsules h3 { margin: 0; font: 500 23px/1.2 var(--sans); letter-spacing: -.4px; color: var(--beige); }
-.capsule-carousel { display: flex; justify-content: center; align-items: flex-start; gap: .5px; }
-.cap-arrow { display: flex; align-items: center; justify-content: center; width: 20px; height: 92px; flex: none; transition: opacity .2s; }
-.cap-arrow.prev img { transform: scaleX(-1); }
-.cap-arrow:disabled { opacity: .3; cursor: default; }
-.cap-viewport { width: 313px; height: 144px; overflow: hidden; flex: none; }
-.cap-row { display: flex; gap: 8px; padding: 2px 0; transition: transform .45s cubic-bezier(.22,.8,.25,1); }
-.capsule { display: flex; flex-direction: column; align-items: center; gap: 16px; width: 99px; padding: 12px 0; flex: none; }
+.cap-row { display: flex; justify-content: center; gap: 8px; padding: 2px 0; }
+.capsule { display: flex; flex-direction: column; align-items: center; gap: 16px; width: 99px; padding: 12px 0; flex: none; cursor: pointer; }
+.capsule .chip { font-family: Raleway, system-ui, sans-serif; font-feature-settings: "lnum" 1; } /* 01–03 in Raleway, not the Times numerals */
 .gauge { display: flex; flex-direction: column; gap: 4.4px; width: 28.141px; height: 58px; }
 .gauge i { height: 6px; border-radius: 3px; background: rgba(242,232,219,.15); }
 .gauge i.on { background: var(--orange); }
@@ -563,6 +560,30 @@ body.phone { background: var(--black); touch-action: manipulation; overscroll-be
 .agent-header .brand { width: auto; }
 .header-spacer { width: 40px; height: 40px; }
 
+/* ---------- Product detail (Figma PDP1–3) — text +15% like the rest of the app ---------- */
+.pdp-content { display: flex; flex-direction: column; gap: 48px; width: 354px; margin: 0 24px; padding: 117px 0 210px; }
+.pdp-image { position: relative; width: 354px; height: 470px; flex: none; }
+.pdp-image .glow { position: absolute; left: -5px; top: 5px; width: 353px; height: 439px; object-fit: cover; filter: blur(24px); opacity: .8; }
+.pdp-image .bottle { position: absolute; left: -5.08%; top: -.09%; width: 106.78%; height: 100.18%; max-width: none; }
+.pdp-info { display: flex; flex-direction: column; gap: 24px; }
+.pdp-title { margin: 0; display: flex; align-items: center; gap: 13px; font: 400 26px/1.2 var(--serif); letter-spacing: -.24px; color: var(--beige); white-space: nowrap; }
+.pdp-title i { font-style: italic; letter-spacing: 0; }
+.pdp-desc { display: flex; flex-direction: column; gap: 30px; }
+.pdp-block { display: flex; flex-direction: column; gap: 12px; }
+.pdp-label { font: 400 16px/normal var(--sans); letter-spacing: -.14px; color: var(--beige-40); }
+.pdp-body { font: 400 16px/1.6 var(--sans); letter-spacing: -.14px; color: var(--beige); }
+.pdp-list { display: flex; flex-direction: column; gap: 6px; font: 400 16px/normal var(--sans); letter-spacing: -.14px; color: var(--beige); white-space: pre; }
+.pdp-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.pdp-top-fade { position: absolute; left: 0; top: 0; width: 402px; height: 185px; z-index: 10; pointer-events: none; background: linear-gradient(to top, rgba(3,2,0,0), rgba(3,2,0,.5) 43.27%, #030200 95.19%); }
+.pdp-bottom-fade { position: absolute; left: 0; bottom: 0; width: 402px; height: 182px; z-index: 10; pointer-events: none; background: linear-gradient(to bottom, rgba(3,2,0,0), rgba(3,2,0,.5) 56.73%, #030200 95.19%); }
+.pdp-buy { position: absolute; left: 0; bottom: 34px; width: 402px; height: 64px; padding: 0 24px; z-index: 11; display: flex; align-items: center; justify-content: space-between; }
+.qty { display: flex; align-items: center; gap: 16px; padding: 12px 16px; border-radius: 8px; background: var(--beige-08); }
+.qty button { display: flex; width: 16px; height: 16px; }
+.qty img { width: 16px; height: 16px; }
+.qty span { min-width: 18px; text-align: center; font: 400 16px/1 var(--system); color: var(--beige); }
+.buy-again { padding: 12px 24px; border-radius: 8px; background: var(--beige-08); }
+.buy-again:active { background: var(--beige-16); }
+
 /* ---------- Home · Hair status info sheet (Figma Bottom Sheet / Hair status info) — text +15% like the rest of the app ---------- */
 .info-sheet {
   position: absolute; left: 0; bottom: 0; width: 402px; z-index: 31; pointer-events: none;
@@ -596,7 +617,8 @@ body.phone { background: var(--black); touch-action: manipulation; overscroll-be
   background: rgba(255,255,255,.05); border: 1px solid transparent; transition: background .2s, border-color .2s; /* unselected: fill, no stroke */
 }
 .oil-opt[aria-checked="true"] { background: rgba(255,255,255,.02); border-color: var(--orange); }
-.oil-opt img { width: 40px; height: 40px; flex: none; }
+.oil-bottle { display: flex; align-items: center; justify-content: center; width: 40px; height: 64px; flex: none; } /* product render instead of a colour dot */
+.oil-bottle img { width: auto; height: 64px; }
 .oil-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .oil-text b { font: 500 18.5px/normal var(--sans); color: var(--beige); }
 .oil-desc { font: 400 12.5px/normal var(--sans); color: var(--beige-60); white-space: pre; }
