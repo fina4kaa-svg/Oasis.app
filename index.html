@@ -73,7 +73,7 @@
                 <div class="hair-head">
                   <div class="hair-title">
                     <p>Hair status</p>
-                    <button aria-label="Info"><img src="assets/info.svg" width="23" height="23" alt=""></button>
+                    <button id="hairInfoBtn" aria-label="Info"><img src="assets/info.svg" width="23" height="23" alt=""></button>
                   </div>
                   <button class="profile" aria-label="Profile" data-go="my"><img src="assets/profile.png" width="45" height="45" alt="Nana"></button>
                 </div>
@@ -118,6 +118,20 @@
         <div class="status-bar"><span class="clock">9:41</span><div class="indicators"><img src="assets/signal-white.svg" width="19.971" height="12" alt=""><img src="assets/wifi-white.svg" width="17" height="12.5" alt=""><img src="assets/battery-white.svg" width="27.33" height="13" alt=""></div></div>
         <div class="bottom-fade"></div>
         <nav class="bottom-nav" data-active="home"></nav>
+
+        <!-- Hair status info sheet (opened from the ⓘ next to "Hair status") -->
+        <div class="sheet-backdrop" id="hairInfoBackdrop"></div>
+        <div class="info-sheet" id="hairInfo" role="dialog" aria-modal="true" aria-labelledby="hairInfoTitle">
+          <div class="info-grabber" id="hairInfoGrabber" role="button" aria-label="Close"></div>
+          <p class="info-title" id="hairInfoTitle">About Hair status</p>
+          <p class="info-lead">Scores come from your latest scalp scan and are compared with your previous result.</p>
+          <div class="info-divider"></div>
+          <div class="info-metrics">
+            <div class="info-metric"><img src="assets/bullet-orange.svg" width="8" height="22" alt=""><div><b>Oiliness</b><p>How much sebum is on your scalp. A higher score means oilier.</p></div></div>
+            <div class="info-metric"><img src="assets/bullet-orange.svg" width="8" height="22" alt=""><div><b>Hydration</b><p>How much moisture your scalp holds. Aim for the balanced range.</p></div></div>
+          </div>
+          <p class="info-foot">Updated after every scan</p>
+        </div>
       </section>
 
       <!-- ============ REST MAIN ============ -->

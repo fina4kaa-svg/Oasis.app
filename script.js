@@ -267,6 +267,19 @@ bmBtn.addEventListener('click', () => {
 });
 document.getElementById('startSession').addEventListener('click', () => { closeSheet(); startTimer(); });
 
+/* ---------- Home · Hair status info sheet ---------- */
+const hairInfo = document.getElementById('hairInfo'), hairInfoBd = document.getElementById('hairInfoBackdrop');
+const setHairInfo = on => [hairInfo, hairInfoBd].forEach(el => el.classList.toggle('open', on));
+document.getElementById('hairInfoBtn').addEventListener('click', () => setHairInfo(true));
+hairInfoBd.addEventListener('click', () => setHairInfo(false));
+document.getElementById('hairInfoGrabber').addEventListener('click', () => setHairInfo(false));
+(function swipeDown() {
+  let y0 = null;
+  hairInfo.addEventListener('pointerdown', e => { y0 = e.clientY; });
+  hairInfo.addEventListener('pointerup', e => { if (y0 !== null && (e.clientY - y0) / scale > 60) setHairInfo(false); y0 = null; });
+})();
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setHairInfo(false); });
+
 /* ---------- Choose oil: "change" on the sheet → pick → apply returns to the sheet with the new oil ---------- */
 const oilOpts = [...document.querySelectorAll('#oilList .oil-opt')];
 let oilPick = null;
