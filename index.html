@@ -166,7 +166,7 @@
                   <div class="product-row">
                     <div class="thumb"><img src="assets/product-oil.png" alt=""></div>
                     <p class="product-name" id="sheetOil">Oil 01</p>
-                    <button class="btn-link"><span class="btn-label"><span>change</span><img src="assets/caret-right.svg" width="14" height="14" alt=""></span></button>
+                    <button class="btn-link" id="oilChange"><span class="btn-label"><span>change</span><img src="assets/caret-right.svg" width="14" height="14" alt=""></span></button>
                   </div>
                 </div>
                 <div class="sp-block product">
@@ -302,6 +302,27 @@
         <div class="status-bar beige"><span class="clock">9:41</span><div class="indicators"><img src="assets/signal-beige.svg" width="19.971" height="12" alt=""><img src="assets/wifi-beige.svg" width="17" height="12.5" alt=""><img src="assets/battery-beige.svg" width="27.33" height="13" alt=""></div></div>
         <div class="bottom-fade tall"></div>
         <nav class="bottom-nav" data-active=""></nav>
+      </section>
+
+      <!-- ============ REST · CHOOSE OIL (opened from "change" on the mode sheet) ============ -->
+      <section class="screen" id="oil" aria-label="Choose oil">
+        <div class="oil-head">
+          <p class="oil-eyebrow">PRODUCT IN USE</p>
+          <h2 class="oil-title">Choose oil</h2>
+        </div>
+        <p class="oil-hint"><img src="assets/dot-hint.svg" width="6" height="6" alt="">Your scalp ran dry this week — Oil 01 suits tonight best.</p>
+        <div class="oil-list" id="oilList" role="radiogroup" aria-label="Oil">
+          <button class="oil-opt" role="radio" data-oil="Oil 01"><img src="assets/oil-swatch-01.svg" width="40" height="40" alt=""><span class="oil-text"><b>Oil 01</b><span class="oil-desc">Deep Care  ·  slow, warming base</span><small>capsule 64%</small></span></button>
+          <button class="oil-opt" role="radio" data-oil="Oil 02"><img src="assets/oil-swatch-02.svg" width="40" height="40" alt=""><span class="oil-text"><b>Oil 02</b><span class="oil-desc">Deep Care  ·  calming, good before sleep</span><small>capsule 40%</small></span></button>
+          <button class="oil-opt" role="radio" data-oil="Oil 03"><img src="assets/oil-swatch-03.svg" width="40" height="40" alt=""><span class="oil-text"><span class="oil-name"><b>Oil 03</b><small class="low">12%  ·  low</small></span><span class="oil-desc">Refresh  ·  light, cooling finish</span></span></button>
+        </div>
+        <div class="oil-cta"><button class="btn-outline" id="oilApply"><span class="btn-label"><span>apply</span><img src="assets/caret-right.svg" width="14" height="14" alt=""></span></button></div>
+        <header class="home-header agent-header">
+          <button class="back-btn" id="oilBack" aria-label="Back"><img src="assets/caret-24.svg" width="24" height="24" alt=""></button>
+          <button class="brand" data-go="home" aria-label="ÓASIS – go to Home"><img src="assets/logo-header.svg" width="70" height="30.471" alt="ÓASIS"></button>
+          <button class="agent-btn" data-go="agent" aria-label="Open OASIS agent"><img src="assets/agent-icon.svg" width="40" height="40" alt=""></button>
+        </header>
+        <div class="status-bar"><span class="clock">9:41</span><div class="indicators"><img src="assets/signal-white.svg" width="19.971" height="12" alt=""><img src="assets/wifi-white.svg" width="17" height="12.5" alt=""><img src="assets/battery-white.svg" width="27.33" height="13" alt=""></div></div>
       </section>
 
       <!-- ============ AGENT CHAT ============ -->

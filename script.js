@@ -29,6 +29,7 @@ function go(id) {
   if (id !== state.screen) state.prev = state.screen;
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
   state.screen = id;
+  if (id !== 'rest' && id !== 'oil' && sheet.classList.contains('open')) closeSheet(true); // left Choose oil elsewhere: drop the sheet quietly
   const sc = document.querySelector('#' + id + ' .scroll'); if (sc) sc.scrollTop = 0;
 }
 document.addEventListener('click', e => {
@@ -242,9 +243,12 @@ function openSheet(m) {
   setBookmark(bookmarks.has(m.id));
   sheet.classList.add('open'); backdrop.classList.add('open');
 }
-function closeSheet() { sheet.classList.remove('open'); backdrop.classList.remove('open'); }
-backdrop.addEventListener('click', closeSheet);
-document.getElementById('sheetGrabber').addEventListener('click', closeSheet);
+function closeSheet(instant) {
+  [sheet, backdrop].forEach(el => { el.classList.toggle('instant', !!instant); el.classList.remove('open'); });
+  if (instant) { sheet.offsetHeight; [sheet, backdrop].forEach(el => el.classList.remove('instant')); }
+}
+backdrop.addEventListener('click', () => closeSheet());
+document.getElementById('sheetGrabber').addEventListener('click', () => closeSheet());
 (function swipeDown() {
   let y0 = null;
   sheet.addEventListener('pointerdown', e => { if (!e.target.closest('button')) y0 = e.clientY; });
@@ -262,6 +266,19 @@ bmBtn.addEventListener('click', () => {
   setBookmark(bookmarks.has(id));
 });
 document.getElementById('startSession').addEventListener('click', () => { closeSheet(); startTimer(); });
+
+/* ---------- Choose oil: "change" on the sheet → pick → apply returns to the sheet with the new oil ---------- */
+const oilOpts = [...document.querySelectorAll('#oilList .oil-opt')];
+let oilPick = null;
+const markOil = name => { oilPick = name; oilOpts.forEach(b => b.setAttribute('aria-checked', b.dataset.oil === name)); };
+oilOpts.forEach(b => b.addEventListener('click', () => markOil(b.dataset.oil)));
+// The sheet stays open under the oil screen, so both ways are a plain cross-fade, never a slide
+document.getElementById('oilChange').addEventListener('click', () => { markOil(state.mode.oil); go('oil'); });
+document.getElementById('oilBack').addEventListener('click', () => go('rest'));
+document.getElementById('oilApply').addEventListener('click', () => {
+  if (oilPick) { state.mode.oil = oilPick; document.getElementById('sheetOil').textContent = oilPick; }
+  go('rest');
+});
 
 /* ---------- Timer ---------- */
 const fmt = (s, hours) => {
