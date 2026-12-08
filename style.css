@@ -685,7 +685,8 @@ body.phone { background: var(--black); touch-action: manipulation; overscroll-be
 /* ---------- Link targets (Figma "Link targets (added screens)") — text +15% like the rest of the app ---------- */
 /* Digits in these screens are Raleway (Times only where the design says so: titles, metric values) */
 .page, .etc-view { --sans: Raleway, "Pretendard Variable", Pretendard, system-ui, sans-serif; }
-.page *, .etc-view * { font-feature-settings: "lnum" 1; }
+/* id-level selector so it wins over the font shorthands below */
+:is(#weekly, #hairDetail, #plan, #search, #profile, #deviceDetail, #archive, #etcView) * { font-feature-settings: "lnum" 1; }
 .page-content { display: flex; flex-direction: column; gap: 24px; width: 354px; margin: 0 24px; padding: 112px 0 64px; }
 .crumb { font: 400 11.5px/normal var(--sans); color: var(--beige-40); white-space: pre; }
 .page-title { display: flex; flex-direction: column; gap: 6px; }
