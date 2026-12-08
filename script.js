@@ -16,24 +16,29 @@ const ALL_MODES = [
   mk('deep care', 'glow', ['Glow', 'ritual'], '1h 10m', 2, 'Oil 03', ['When your scalp feels dry or dull,', 'or after sun and heat styling.'], 'assets/mode-glow.png'),
   mk('deep care', 'nourish', ['Nourishing', 'blend'], '1h', 3, 'Oil 03', ['When hair feels brittle and the scalp', 'needs deep, lasting moisture.'], 'assets/mode-nourish.png'),
   mk('deep care', 'eveningspa', ['Evening', 'spa'], '1h 30m', 4, 'Oil 03', ['On your longest evenings, for a full', 'massage that loosens every knot.'], 'assets/mode-shower.png'),
-  mk('refresh', 'energize', ['Energizing &', 'alert'], '20m', 4, 'Oil 04', ['On sluggish mornings, to wake up', 'the scalp and clear your head.'], 'assets/mode-energize.png'),
-  mk('refresh', 'airout', ['Air', 'out'], '15m', 1, 'Oil 04', ['After a hat or a humid day,', 'to let the scalp breathe.'], 'assets/mode-airout.png'),
-  mk('refresh', 'hairfall', ['Hairfall', 'control'], '1h', 5, 'Oil 04', ['When you notice more shedding,', 'for firm, stimulating care at the roots.'], 'assets/mode-hairfall.png'),
+  mk('refresh', 'energize', ['Energizing &', 'alert'], '20m', 4, 'Oil 03', ['On sluggish mornings, to wake up', 'the scalp and clear your head.'], 'assets/mode-energize.png'),
+  mk('refresh', 'airout', ['Air', 'out'], '15m', 1, 'Oil 03', ['After a hat or a humid day,', 'to let the scalp breathe.'], 'assets/mode-airout.png'),
+  mk('refresh', 'hairfall', ['Hairfall', 'control'], '1h', 5, 'Oil 03', ['When you notice more shedding,', 'for firm, stimulating care at the roots.'], 'assets/mode-hairfall.png'),
 ];
 ALL_MODES[0].lines = ['Evening', 'Spa Day'];   // carousel card keeps its 2-line title
 let MODES = ALL_MODES.filter(m => m.cat === 'for you');
 const state = { screen: 'splash', mode: MODES[0], active: 0, elapsed: 0, running: false, speed: 1 };
+const backStack = [];   // sub pages remember where they were opened from
+const ROOTS = ['splash', 'welcome', 'home', 'rest', 'my'];
 
 /* ---------- Navigation ---------- */
 function go(id) {
   if (id !== state.screen) state.prev = state.screen;
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
   state.screen = id;
+  if (ROOTS.includes(id)) backStack.length = 0;
   if (id !== 'rest' && id !== 'oil' && sheet.classList.contains('open')) closeSheet(true); // left Choose oil elsewhere: drop the sheet quietly
   const sc = document.querySelector('#' + id + ' .scroll'); if (sc) sc.scrollTop = 0;
 }
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-go]'); if (t) go(t.dataset.go);
+  const p = e.target.closest('[data-page]'); if (p) openPage(p.dataset.page);
+  if (e.target.closest('[data-back]')) backPage();
 });
 
 // Bottom navigation
@@ -123,7 +128,7 @@ function openPdp(no) {
   $('pdpNo').textContent = no; $('pdpName').textContent = p.name; $('pdpBody').textContent = p.body;
   $('pdpBenefits').innerHTML = p.benefits.map(b => `<p>·  ${b}</p>`).join('');
   $('pdpModes').innerHTML = p.modes.map(m => `<span class="chip"><span>${m}</span></span>`).join('');
-  setQty(1); go('pdp');
+  setQty(1); openPage('pdp');
 }
 capRow.addEventListener('click', e => { const c = e.target.closest('.capsule'); if (c) openPdp(c.dataset.pdp); });
 document.getElementById('qtyDown').addEventListener('click', () => setQty(qty - 1));
@@ -186,7 +191,9 @@ moodScale.addEventListener('keydown', e => {
 document.getElementById('tabs').addEventListener('click', e => {
   const b = e.target.closest('.chip'); if (!b) return;
   document.querySelectorAll('#tabs .chip').forEach(c => c.classList.toggle('active', c === b));
-  const list = ALL_MODES.filter(m => m.cat === b.textContent.trim().toLowerCase());
+  const cat = b.textContent.trim().toLowerCase();
+  document.getElementById('rest').classList.toggle('etc', cat === 'etc.');   // etc. shows your own rituals
+  const list = ALL_MODES.filter(m => m.cat === cat);
   if (list.length) { MODES = list; state.active = 0; renderCarousel(); }
 });
 
@@ -317,6 +324,93 @@ document.getElementById('oilBack').addEventListener('click', () => go('rest'));
 document.getElementById('oilApply').addEventListener('click', () => {
   if (oilPick) { state.mode.oil = oilPick; setSheetOil(oilPick); }
   go('rest');
+});
+
+/* ---------- Link targets: sub pages (data-page opens, data-back returns to where you came from) ---------- */
+function openPage(id) { if (state.screen !== id) backStack.push(state.screen); go(id); }
+function backPage() { go(backStack.pop() || 'home'); }
+// Open a mode's description sheet from anywhere (search result, "try Air Out tonight")
+const openMode = id => { const m = ALL_MODES.find(x => x.id === id); if (m) { go('rest'); openSheet(m); } };
+
+// 01 Weekly report · rest minutes [day, height, orange]
+document.getElementById('rmBars').innerHTML = [['M', 30, 0], ['T', 72, 1], ['W', 20, 0], ['T', 64, 1], ['F', 40, 0], ['S', 80, 1], ['S', 4, 0]]
+  .map(([d, h, on]) => `<div class="rm-day"><i${on ? '' : ' class="low"'} style="height:${h}px"></i><span>${d}</span></div>`).join('');
+
+// 03 Hair status
+document.getElementById('tryAirOut').addEventListener('click', () => openMode('airout'));
+
+// 04 Plan my week — same week strip as Home; each day can be switched off
+document.getElementById('planDays').innerHTML = WEEK.map(([d, st]) =>
+  `<div class="day${st === 'today' ? ' today' : ''}"><span>${d}</span><img src="assets/check-${st}.svg" width="40" height="40" alt="${st}"></div>`).join('');
+const PLAN = [['MON', 'Dec 7', 'Before Siesta', '20m · 13:30', 1], ['TUE', 'Dec 8', 'Evening Spa Day', '1h 20m · 21:00', 1],
+  ['WED', 'Dec 9', 'Air Out', '10m · 07:40', 1], ['THU', 'Dec 10', 'Air Out', '10m · 07:40', 0], ['FRI', 'Dec 11', 'Reading Books', '40m · 22:00', 1],
+  ['SAT', 'Dec 12', 'Glow Ritual', '50m · 11:00', 1], ['SUN', 'Dec 13', 'Rest day', 'no session', 0]];
+const planList = document.getElementById('planList');
+planList.innerHTML = PLAN.map(([day, date, mode, meta, on]) => `<div class="plan-row${on ? '' : ' off'}">
+  <div class="plan-date"><span>${day}</span><small>${date}</small></div>
+  <div class="plan-mode"><b>${mode}</b><small>${meta}</small></div>
+  <button class="switch" role="switch" aria-checked="${!!on}" aria-label="${mode} on ${day}"><span class="knob"></span><span class="on">ON</span><span class="off">OFF</span></button></div>`).join('');
+planList.addEventListener('click', e => {
+  const sw = e.target.closest('.switch'); if (!sw) return;
+  const on = sw.getAttribute('aria-checked') !== 'true';
+  sw.setAttribute('aria-checked', on); sw.closest('.plan-row').classList.toggle('off', !on);
+});
+document.getElementById('savePlan').addEventListener('click', backPage);
+
+// 05 REST · etc. — the custom ritual opens like any other mode
+const SUNDAY = mk('etc.', 'sunday', ['Sunday', 'reset'], '45m', 2, 'Oil 02', ['On a slow Sunday, to clear', 'the week before Monday.'], 'assets/ritual-sunday.jpg');
+document.getElementById('ritualSunday').addEventListener('click', () => openSheet(SUNDAY));
+
+// 06 Search — rituals and oils, filtered as you type
+const titleCase = t => t.replace(/\b\w/g, c => c.toUpperCase());
+const SEARCH_TAGS = { spa: 'sleep night', siesta: 'sleep nap', reading: 'sleep night', airout: 'oily', glow: 'dry scalp' };
+const SEARCH_THUMB = { spa: 'assets/thumb-spa.jpg', siesta: 'assets/thumb-siesta.jpg', reading: 'assets/thumb-reading.jpg' };
+const SEARCH_OILS = [
+  { no: '01', desc: 'Deep Care  ·  slow, warming base', color: '#4e5212', tags: 'rosemary peppermint warming oily oiliness' },
+  { no: '02', desc: 'Deep Care  ·  calming, good before sleep', color: '#8e6420', tags: 'camellia argan dry scalp dryness calming evening' },
+  { no: '03', desc: 'Refresh  ·  light, cooling finish', color: '#2e5662', tags: 'tea tree cedar cooling hair fall' },
+];
+const searchInput = document.getElementById('searchInput');
+const matches = (hay, q) => q.split(/\s+/).every(w => hay.toLowerCase().includes(w));
+const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function runSearch() {
+  const q = searchInput.value.trim().toLowerCase();
+  const rituals = q ? ALL_MODES.filter(m => matches([...m.title, m.cat, ...m.when, m.oil, SEARCH_TAGS[m.id] || ''].join(' '), q)) : [];
+  const oils = q ? SEARCH_OILS.filter(o => matches(`oil ${o.no} ${o.desc} ${PRODUCTS[o.no].name} ${o.tags}`, q)) : [];
+  const caret = '<img src="assets/caret-right-16.svg" width="16" height="16" alt="">';
+  document.getElementById('ritualResults').innerHTML = rituals.length ? `<p class="crumb">RITUALS FOR “${esc(q.toUpperCase())}”</p>` +
+    rituals.map(m => `<button class="result" data-mode="${m.id}"><img class="thumb-sq" src="${SEARCH_THUMB[m.id] || m.img}" alt="">
+      <span class="r-text"><b>${titleCase(m.title.join(' '))}</b><small>${m.dur}  ·  ${m.cat}</small></span>${caret}</button>`).join('') : '';
+  document.getElementById('oilResults').innerHTML = oils.length ? '<p class="crumb">OILS</p>' +
+    oils.map(o => `<button class="result oil" data-pdp="${o.no}"><span class="thumb-sq" style="background:${o.color}"></span>
+      <span class="r-text"><b>Oil ${o.no}</b><small>${o.desc}</small></span>${caret}</button>`).join('') : '';
+  document.getElementById('searchEmpty').hidden = !q || rituals.length + oils.length > 0;
+}
+searchInput.addEventListener('input', runSearch);
+document.getElementById('searchForm').addEventListener('submit', e => { e.preventDefault(); searchInput.blur(); });
+document.getElementById('recentChips').addEventListener('click', e => {
+  const c = e.target.closest('.chip'); if (c) { searchInput.value = c.textContent.trim(); runSearch(); }
+});
+document.getElementById('search').addEventListener('click', e => {
+  const r = e.target.closest('.result'); if (!r) return;
+  r.dataset.mode ? openMode(r.dataset.mode) : openPdp(r.dataset.pdp);
+});
+runSearch();
+
+// 08 Edit profile — chips toggle (hair type is one choice), save updates MY
+['hairType', 'concerns'].forEach(id => {
+  const row = document.getElementById(id);
+  row.addEventListener('click', e => {
+    const c = e.target.closest('.chip'); if (!c) return;
+    if ('single' in row.dataset) row.querySelectorAll('.chip').forEach(x => x.classList.toggle('active', x === c));
+    else c.classList.toggle('active');
+  });
+});
+document.getElementById('saveProfile').addEventListener('click', () => {
+  const name = document.getElementById('pfName').value.trim(), handle = document.getElementById('pfHandle').value.trim();
+  if (name) document.getElementById('myName').textContent = name;
+  if (handle) document.getElementById('myHandle').textContent = handle.startsWith('@') ? handle : '@' + handle;
+  backPage();
 });
 
 /* ---------- Timer ---------- */

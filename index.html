@@ -63,7 +63,7 @@
                   <div class="weekly-title"><p>Weekly report</p><p>is <i>here</i>.</p></div>
                   <div class="body-13"><p>Good job getting to bed on time, Nana.</p><p>It helped you score higher than tuesday.</p></div>
                 </div>
-                <button class="btn-outline"><span class="btn-label"><span>see more</span><img src="assets/caret-right.svg" width="14" height="14" alt=""></span></button>
+                <button class="btn-outline" data-page="weekly"><span class="btn-label"><span>see more</span><img src="assets/caret-right.svg" width="14" height="14" alt=""></span></button>
               </div>
               <div class="shade"></div>
             </div>
@@ -78,7 +78,7 @@
                   <button class="profile" aria-label="Profile" data-go="my"><img src="assets/profile.png" width="45" height="45" alt="Nana"></button>
                 </div>
                 <div class="hair-cards"><div class="metric-row" data-cards="oiliness,hydration"></div></div>
-                <button class="btn-link"><span class="btn-label"><span>see more</span><img src="assets/caret-right.svg" width="14" height="14" alt=""></span></button>
+                <button class="btn-link" data-page="hairDetail"><span class="btn-label"><span>see more</span><img src="assets/caret-right.svg" width="14" height="14" alt=""></span></button>
               </div>
 
               <div class="mood" id="mood">
@@ -108,7 +108,7 @@
                     <span><img src="assets/dot-rested.svg" width="5" height="5" alt="">rested</span>
                     <span><img src="assets/dot-planned.svg" width="5" height="5" alt="">planned</span>
                   </div>
-                  <button class="btn-link"><span class="btn-label"><span>plan my week</span><img src="assets/caret-right.svg" width="14" height="14" alt=""></span></button>
+                  <button class="btn-link" data-page="plan"><span class="btn-label"><span>plan my week</span><img src="assets/caret-right.svg" width="14" height="14" alt=""></span></button>
                 </div>
               </div>
             </div>
@@ -146,9 +146,25 @@
               <button class="chip"><span>Refresh</span></button>
               <button class="chip"><span>etc.</span></button>
             </div>
-            <button class="search" aria-label="Search"><img src="assets/search.svg" width="32.667" height="32.667" alt=""></button>
+            <button class="search" data-page="search" aria-label="Search"><img src="assets/search.svg" width="32.667" height="32.667" alt=""></button>
           </div>
           <div class="carousel" id="carousel"></div>
+        </div>
+        <!-- 05 REST · etc. — your own rituals (shown when the etc. tab is on) -->
+        <div class="etc-view" id="etcView">
+          <div class="etc-head"><p>YOUR RITUALS</p><p>Modes you made with your Oasis agent</p></div>
+          <div class="etc-track">
+            <button class="ritual-card" id="ritualSunday">
+              <img src="assets/ritual-sunday.jpg" alt="">
+              <span class="ritual-title"><span class="t">Sunday<br>Reset</span><span class="d">45m  ·  custom</span></span>
+              <span class="round-btn"><img src="assets/plus.svg" width="21.255" height="21.255" alt=""></span>
+            </button>
+            <button class="ritual-card create" data-go="agent">
+              <span class="round-btn"><img src="assets/plus.svg" width="21.255" height="21.255" alt=""></span>
+              <b>Create a ritual</b>
+              <small>Tell your agent how<br>you want to rest</small>
+            </button>
+          </div>
         </div>
         <header class="home-header"><button class="brand" data-go="home" aria-label="ÓASIS – go to Home"><img src="assets/logo-header.svg" width="70" height="30.471" alt="ÓASIS"></button><button class="agent-btn" data-go="agent" aria-label="Open OASIS agent"><img src="assets/agent-icon.svg" width="40" height="40" alt=""></button></header>
         <div class="status-bar"><span class="clock">9:41</span><div class="indicators"><img src="assets/signal-white.svg" width="19.971" height="12" alt=""><img src="assets/wifi-white.svg" width="17" height="12.5" alt=""><img src="assets/battery-white.svg" width="27.33" height="13" alt=""></div></div>
@@ -211,16 +227,16 @@
             <div class="my-top">
               <div class="my-profile">
                 <div class="my-photo"><img src="assets/my-profile.png" width="96" height="96" alt="Nana Kim"></div>
-                <div class="my-name"><p>Nana Kim</p><button class="my-edit">edit</button></div>
-                <div class="my-id"><p class="handle">@nana1004</p><p class="since">with OASIS since Sep 2026</p></div>
+                <div class="my-name"><p id="myName">Nana Kim</p><button class="my-edit" data-page="profile">edit</button></div>
+                <div class="my-id"><p class="handle" id="myHandle">@nana1004</p><p class="since">with OASIS since Sep 2026</p></div>
               </div>
               <div class="my-cards">
-                <button class="my-card status">
+                <button class="my-card status" data-page="deviceDetail">
                   <div class="my-card-bg" aria-hidden="true"><img src="assets/my-device.png" alt=""></div>
                   <div class="heading"><b>Device Status</b><small>connected</small></div>
                   <div class="reading"><p class="value">82</p><span class="unit">%</span></div>
                 </button>
-                <button class="my-card report">
+                <button class="my-card report" data-page="archive">
                   <div class="my-card-bg" aria-hidden="true"><img src="assets/my-report.png" alt=""></div>
                   <div class="heading"><b>Report Archive</b><small>connected</small></div>
                   <div class="reading"><p class="value">5</p><span class="unit">pages</span></div>
@@ -336,7 +352,7 @@
           <button class="buy-again"><span class="btn-label"><span>buy again</span><img src="assets/caret-right.svg" width="14" height="14" alt=""></span></button>
         </div>
         <header class="home-header agent-header">
-          <button class="back-btn" data-go="my" aria-label="Back"><img src="assets/caret-24.svg" width="24" height="24" alt=""></button>
+          <button class="back-btn" data-back aria-label="Back"><img src="assets/caret-24.svg" width="24" height="24" alt=""></button>
           <button class="brand" data-go="home" aria-label="ÓASIS – go to Home"><img src="assets/logo-header.svg" width="70" height="30.471" alt="ÓASIS"></button>
           <button class="agent-btn" data-go="agent" aria-label="Open OASIS agent"><img src="assets/agent-icon.svg" width="40" height="40" alt=""></button>
         </header>
@@ -358,6 +374,203 @@
         <div class="oil-cta"><button class="btn-outline" id="oilApply"><span class="btn-label"><span>apply</span><img src="assets/caret-right.svg" width="14" height="14" alt=""></span></button></div>
         <header class="home-header agent-header">
           <button class="back-btn" id="oilBack" aria-label="Back"><img src="assets/caret-24.svg" width="24" height="24" alt=""></button>
+          <button class="brand" data-go="home" aria-label="ÓASIS – go to Home"><img src="assets/logo-header.svg" width="70" height="30.471" alt="ÓASIS"></button>
+          <button class="agent-btn" data-go="agent" aria-label="Open OASIS agent"><img src="assets/agent-icon.svg" width="40" height="40" alt=""></button>
+        </header>
+        <div class="status-bar"><span class="clock">9:41</span><div class="indicators"><img src="assets/signal-white.svg" width="19.971" height="12" alt=""><img src="assets/wifi-white.svg" width="17" height="12.5" alt=""><img src="assets/battery-white.svg" width="27.33" height="13" alt=""></div></div>
+      </section>
+
+      <!-- ============ LINK TARGETS (Figma "Link targets (added screens)") — sub pages with a back button ============ -->
+      <!-- 01 HOME · Weekly Report Detail -->
+      <section class="screen page" id="weekly" aria-label="Weekly report">
+        <div class="scroll"><div class="page-content">
+          <p class="crumb">HOME   ›   WEEKLY REPORT</p>
+          <div class="page-title"><h2>Weekly <i>Report</i></h2><p>Nov 30 – Dec 6  ·  week 14 with OASIS</p></div>
+          <div class="warm-card summary-card">
+            <div class="score-row"><p class="score">4</p><div class="score-label"><b>/ 7 rest days</b><small>+1 from last week</small></div></div>
+            <p class="body-m dim">Good job getting to bed on time, Nana. Your scalp recovered faster on the nights you rested before 11 pm.</p>
+          </div>
+          <div class="rest-minutes">
+            <div class="row-between"><b class="label-l">Rest minutes</b><small class="cap-m">avg 52 min</small></div>
+            <div class="rm-bars" id="rmBars"></div>
+          </div>
+          <div class="metric-row" data-cards="oiliness,hydration"></div>
+          <div class="warm-card bordered note">
+            <p class="note-head"><i class="dot"></i>FROM YOUR OASIS</p>
+            <p class="body-m">Wednesday looks packed next week. I lined up an Evening Spa Day on Tuesday night so you start the week rested.</p>
+            <button class="btn-outline" data-page="plan"><span class="btn-label"><span>plan my week</span><img src="assets/caret-right.svg" width="14" height="14" alt=""></span></button>
+          </div>
+        </div></div>
+        <header class="home-header agent-header">
+          <button class="back-btn" data-back aria-label="Back"><img src="assets/caret-24.svg" width="24" height="24" alt=""></button>
+          <button class="brand" data-go="home" aria-label="ÓASIS – go to Home"><img src="assets/logo-header.svg" width="70" height="30.471" alt="ÓASIS"></button>
+          <button class="agent-btn" data-go="agent" aria-label="Open OASIS agent"><img src="assets/agent-icon.svg" width="40" height="40" alt=""></button>
+        </header>
+        <div class="status-bar"><span class="clock">9:41</span><div class="indicators"><img src="assets/signal-white.svg" width="19.971" height="12" alt=""><img src="assets/wifi-white.svg" width="17" height="12.5" alt=""><img src="assets/battery-white.svg" width="27.33" height="13" alt=""></div></div>
+      </section>
+
+      <!-- 03 HOME · Scalp & Hair Detail -->
+      <section class="screen page" id="hairDetail" aria-label="Hair status">
+        <div class="scroll"><div class="page-content">
+          <p class="crumb">HOME   ›   HAIR STATUS</p>
+          <div class="page-title"><h2>Hair status</h2><p>Last scan  ·  today 08:12  ·  12 scans this month</p></div>
+          <div class="metric-grid">
+            <div class="metric-row" data-cards="oiliness,hydration"></div>
+            <div class="metric-row" data-cards="scalp,led"></div>
+          </div>
+          <div class="warm-card bordered trend-card">
+            <div class="row-between"><b class="label-l">7-day trend</b>
+              <div class="trend-legend"><span><i class="dot"></i>Oiliness</span><span><i class="dot beige"></i>Hydration</span></div></div>
+            <img class="trend-chart" src="assets/trend-7day.svg" width="318" height="96" alt="Oiliness rising from 70 to 34, hydration steady around 45">
+            <div class="trend-days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+          </div>
+          <div class="warm-card bordered note">
+            <p class="note-head"><i class="dot"></i>WHAT CHANGED</p>
+            <p class="body-m">Oiliness rose after two short nights (Wed, Fri).</p>
+            <p class="body-m">Hydration stayed balanced on days you used Oil 02.</p>
+            <button class="btn-outline" id="tryAirOut"><span class="btn-label"><span>try Air Out tonight</span><img src="assets/caret-right.svg" width="14" height="14" alt=""></span></button>
+          </div>
+        </div></div>
+        <header class="home-header agent-header">
+          <button class="back-btn" data-back aria-label="Back"><img src="assets/caret-24.svg" width="24" height="24" alt=""></button>
+          <button class="brand" data-go="home" aria-label="ÓASIS – go to Home"><img src="assets/logo-header.svg" width="70" height="30.471" alt="ÓASIS"></button>
+          <button class="agent-btn" data-go="agent" aria-label="Open OASIS agent"><img src="assets/agent-icon.svg" width="40" height="40" alt=""></button>
+        </header>
+        <div class="status-bar"><span class="clock">9:41</span><div class="indicators"><img src="assets/signal-white.svg" width="19.971" height="12" alt=""><img src="assets/wifi-white.svg" width="17" height="12.5" alt=""><img src="assets/battery-white.svg" width="27.33" height="13" alt=""></div></div>
+      </section>
+
+      <!-- 04 HOME · Plan My Week -->
+      <section class="screen page" id="plan" aria-label="Plan my week">
+        <div class="scroll"><div class="page-content">
+          <p class="crumb">HOME   ›   REST CALENDAR</p>
+          <div class="page-title"><h2>Plan my <i>Week</i></h2><p>Dec 7 – Dec 13  ·  drafted by your Oasis agent</p></div>
+          <div class="week plan-week"><p class="week-head">This Week</p><div class="days" id="planDays"></div></div>
+          <div class="warm-card note">
+            <p class="note-head"><i class="dot"></i>WHY THIS PLAN</p>
+            <p class="body-m">Your calendar is full Wed–Thu, and oiliness rose last time you skipped two nights. I kept the busy days light and moved the longer rituals around them.</p>
+          </div>
+          <div class="plan-list" id="planList"></div>
+          <div class="page-cta"><button class="btn-outline" id="savePlan"><span class="btn-label"><span>save plan</span><img src="assets/caret-right.svg" width="14" height="14" alt=""></span></button></div>
+        </div></div>
+        <header class="home-header agent-header">
+          <button class="back-btn" data-back aria-label="Back"><img src="assets/caret-24.svg" width="24" height="24" alt=""></button>
+          <button class="brand" data-go="home" aria-label="ÓASIS – go to Home"><img src="assets/logo-header.svg" width="70" height="30.471" alt="ÓASIS"></button>
+          <button class="agent-btn" data-go="agent" aria-label="Open OASIS agent"><img src="assets/agent-icon.svg" width="40" height="40" alt=""></button>
+        </header>
+        <div class="status-bar"><span class="clock">9:41</span><div class="indicators"><img src="assets/signal-white.svg" width="19.971" height="12" alt=""><img src="assets/wifi-white.svg" width="17" height="12.5" alt=""><img src="assets/battery-white.svg" width="27.33" height="13" alt=""></div></div>
+      </section>
+
+      <!-- 06 REST · Search -->
+      <section class="screen page" id="search" aria-label="Search">
+        <div class="scroll"><div class="page-content">
+          <form class="search-field" id="searchForm" role="search">
+            <img src="assets/search-20.svg" width="20" height="20" alt="">
+            <input id="searchInput" type="search" value="sleep" placeholder="Search rituals and oils" aria-label="Search rituals and oils" autocomplete="off" enterkeyhint="search">
+            <button type="button" class="search-cancel" data-back>cancel</button>
+          </form>
+          <div class="search-block">
+            <p class="crumb">RECENT</p>
+            <div class="chip-row" id="recentChips"><button class="chip"><span>evening</span></button><button class="chip"><span>dry scalp</span></button><button class="chip"><span>oil 02</span></button></div>
+          </div>
+          <div class="result-list" id="ritualResults"></div>
+          <div class="result-list" id="oilResults"></div>
+          <p class="search-empty" id="searchEmpty" hidden>Nothing matches yet. Try “sleep”, “dry scalp” or an oil.</p>
+        </div></div>
+        <header class="home-header agent-header">
+          <button class="back-btn" data-back aria-label="Back"><img src="assets/caret-24.svg" width="24" height="24" alt=""></button>
+          <button class="brand" data-go="home" aria-label="ÓASIS – go to Home"><img src="assets/logo-header.svg" width="70" height="30.471" alt="ÓASIS"></button>
+          <button class="agent-btn" data-go="agent" aria-label="Open OASIS agent"><img src="assets/agent-icon.svg" width="40" height="40" alt=""></button>
+        </header>
+        <div class="status-bar"><span class="clock">9:41</span><div class="indicators"><img src="assets/signal-white.svg" width="19.971" height="12" alt=""><img src="assets/wifi-white.svg" width="17" height="12.5" alt=""><img src="assets/battery-white.svg" width="27.33" height="13" alt=""></div></div>
+      </section>
+
+      <!-- 08 MY · Edit Profile -->
+      <section class="screen page" id="profile" aria-label="Edit profile">
+        <div class="scroll"><div class="page-content">
+          <p class="crumb">EDIT PROFILE</p>
+          <div class="avatar"><img src="assets/my-profile.png" width="96" height="96" alt="Nana Kim"><button class="link-orange">change photo</button></div>
+          <div class="fields">
+            <label class="field"><span>NAME</span><input id="pfName" value="Nana Kim" autocomplete="off"></label>
+            <label class="field"><span>HANDLE</span><input id="pfHandle" value="@nana1004" autocomplete="off"></label>
+            <label class="field"><span>USUAL BEDTIME</span><input id="pfBed" value="around 23:00" autocomplete="off"></label>
+          </div>
+          <div class="search-block">
+            <p class="crumb">HAIR TYPE</p>
+            <div class="chip-row wrap" id="hairType" data-single><button class="chip"><span>straight</span></button><button class="chip active"><span>wavy</span></button><button class="chip"><span>curly</span></button></div>
+          </div>
+          <div class="search-block">
+            <p class="crumb">SCALP CONCERNS</p>
+            <div class="chip-row wrap" id="concerns"><button class="chip active"><span>dryness</span></button><button class="chip active"><span>oiliness</span></button><button class="chip"><span>sensitivity</span></button><button class="chip"><span>thinning</span></button></div>
+          </div>
+          <div class="warm-card note">
+            <p class="note-head"><i class="dot"></i>WHY WE ASK</p>
+            <p class="body-m">Your Oasis agent uses this to pick modes, oils and the right time to remind you.</p>
+          </div>
+          <div class="page-cta"><button class="btn-outline" id="saveProfile"><span class="btn-label"><span>save</span><img src="assets/caret-right.svg" width="14" height="14" alt=""></span></button></div>
+        </div></div>
+        <header class="home-header agent-header">
+          <button class="back-btn" data-back aria-label="Back"><img src="assets/caret-24.svg" width="24" height="24" alt=""></button>
+          <button class="brand" data-go="home" aria-label="ÓASIS – go to Home"><img src="assets/logo-header.svg" width="70" height="30.471" alt="ÓASIS"></button>
+          <button class="agent-btn" data-go="agent" aria-label="Open OASIS agent"><img src="assets/agent-icon.svg" width="40" height="40" alt=""></button>
+        </header>
+        <div class="status-bar"><span class="clock">9:41</span><div class="indicators"><img src="assets/signal-white.svg" width="19.971" height="12" alt=""><img src="assets/wifi-white.svg" width="17" height="12.5" alt=""><img src="assets/battery-white.svg" width="27.33" height="13" alt=""></div></div>
+      </section>
+
+      <!-- 09 MY · Device Detail -->
+      <section class="screen page" id="deviceDetail" aria-label="Device">
+        <div class="scroll"><div class="page-content">
+          <p class="crumb">MY   ›   DEVICE</p>
+          <div class="page-title"><h2>OASIS <i>01</i></h2><p>Connected  ·  capsule loaded  ·  last session today 21:04</p></div>
+          <div class="device-image"><img src="assets/my-device.png" alt="OASIS 01 headband"></div>
+          <div class="stats">
+            <div class="warm-card bordered stat"><p class="crumb">BATTERY</p><p class="stat-value"><span>82</span><small>%</small></p><small class="cap-m">about 6 sessions</small></div>
+            <div class="warm-card bordered stat"><p class="crumb">CAPSULE</p><p class="stat-value"><span>64</span><small>%</small></p><small class="cap-m">Oil 01 loaded</small></div>
+          </div>
+          <div class="warm-card bordered rack">
+            <p class="crumb">CAPSULE RACK</p>
+            <div class="level"><span>Oil 01</span><div class="track"><i style="width:51.61%;background:#4e5212"></i></div><small>64%</small></div>
+            <div class="level"><span>Oil 02</span><div class="track"><i style="width:32.26%;background:#8e6420"></i></div><small>40%</small></div>
+            <div class="level"><span>Oil 03</span><div class="track"><i style="width:9.68%;background:#2e5662"></i></div><small class="low">12%</small></div>
+          </div>
+          <div class="warm-card bordered rack">
+            <div class="row-between"><p class="crumb">MASSAGE INTENSITY</p><small class="cap-m">Level 3 / 5</small></div>
+            <img class="intensity-bar" src="assets/intensity-3.svg" width="318" height="15" alt="Level 3 of 5">
+          </div>
+          <div class="settings-list device-settings">
+            <button class="setting-row"><img src="assets/icon-calendar.svg" width="20" height="20" alt=""><span class="label">Firmware</span><span class="value">v1.4.2</span><img src="assets/caret-right-16.svg" width="16" height="16" alt=""></button>
+            <button class="setting-row"><img src="assets/icon-calendar.svg" width="20" height="20" alt=""><span class="label">Connection</span><span class="value">Bluetooth</span><img src="assets/caret-right-16.svg" width="16" height="16" alt=""></button>
+            <button class="setting-row"><img src="assets/icon-calendar.svg" width="20" height="20" alt=""><span class="label">LED brightness</span><span class="value">Soft</span><img src="assets/caret-right-16.svg" width="16" height="16" alt=""></button>
+            <button class="setting-row"><img src="assets/icon-calendar.svg" width="20" height="20" alt=""><span class="label">Find my Oasis</span><img src="assets/caret-right-16.svg" width="16" height="16" alt=""></button>
+          </div>
+          <button class="disconnect">disconnect device</button>
+        </div></div>
+        <header class="home-header agent-header">
+          <button class="back-btn" data-back aria-label="Back"><img src="assets/caret-24.svg" width="24" height="24" alt=""></button>
+          <button class="brand" data-go="home" aria-label="ÓASIS – go to Home"><img src="assets/logo-header.svg" width="70" height="30.471" alt="ÓASIS"></button>
+          <button class="agent-btn" data-go="agent" aria-label="Open OASIS agent"><img src="assets/agent-icon.svg" width="40" height="40" alt=""></button>
+        </header>
+        <div class="status-bar"><span class="clock">9:41</span><div class="indicators"><img src="assets/signal-white.svg" width="19.971" height="12" alt=""><img src="assets/wifi-white.svg" width="17" height="12.5" alt=""><img src="assets/battery-white.svg" width="27.33" height="13" alt=""></div></div>
+      </section>
+
+      <!-- 10 MY · Report Archive -->
+      <section class="screen page" id="archive" aria-label="Report archive">
+        <div class="scroll"><div class="page-content">
+          <p class="crumb">MY   ›   REPORT ARCHIVE</p>
+          <div class="page-title"><h2>Report <i>Archive</i></h2><p>5 pages  ·  with OASIS since Sep 2026</p></div>
+          <div class="search-block"><p class="crumb">DECEMBER 2026</p>
+            <button class="warm-card bordered report-card" data-page="weekly"><span class="rc-text"><span class="rc-week new">WEEK 14<i class="dot"></i></span><b>Nov 30 – Dec 6</b><small>Rested before 11 pm most nights</small></span><span class="rc-days"><span>4</span><small>/7</small></span><img src="assets/caret-right-16.svg" width="16" height="16" alt=""></button>
+          </div>
+          <div class="search-block"><p class="crumb">NOVEMBER 2026</p>
+            <div class="warm-card bordered report-card"><span class="rc-text"><span class="rc-week">WEEK 13</span><b>Nov 23 – Nov 29</b><small>Oiliness rose after two skipped nights</small></span><span class="rc-days"><span>3</span><small>/7</small></span><img src="assets/caret-right-16.svg" width="16" height="16" alt=""></div>
+            <div class="warm-card bordered report-card"><span class="rc-text"><span class="rc-week">WEEK 12</span><b>Nov 16 – Nov 22</b><small>Best hydration so far</small></span><span class="rc-days"><span>5</span><small>/7</small></span><img src="assets/caret-right-16.svg" width="16" height="16" alt=""></div>
+            <div class="warm-card bordered report-card"><span class="rc-text"><span class="rc-week">WEEK 11</span><b>Nov 9 – Nov 15</b><small>Busy week, mostly Air Out</small></span><span class="rc-days"><span>2</span><small>/7</small></span><img src="assets/caret-right-16.svg" width="16" height="16" alt=""></div>
+          </div>
+          <div class="search-block"><p class="crumb">OCTOBER 2026</p>
+            <div class="warm-card bordered report-card"><span class="rc-text"><span class="rc-week">WEEK 10</span><b>Oct 31 – Nov 8</b><small>First week with Oil 02</small></span><span class="rc-days"><span>4</span><small>/7</small></span><img src="assets/caret-right-16.svg" width="16" height="16" alt=""></div>
+          </div>
+        </div></div>
+        <header class="home-header agent-header">
+          <button class="back-btn" data-back aria-label="Back"><img src="assets/caret-24.svg" width="24" height="24" alt=""></button>
           <button class="brand" data-go="home" aria-label="ÓASIS – go to Home"><img src="assets/logo-header.svg" width="70" height="30.471" alt="ÓASIS"></button>
           <button class="agent-btn" data-go="agent" aria-label="Open OASIS agent"><img src="assets/agent-icon.svg" width="40" height="40" alt=""></button>
         </header>

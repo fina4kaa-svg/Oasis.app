@@ -19,7 +19,7 @@
   --orange: #dd6219;
   --serif: "Times New Roman", Tinos, Times, serif;
   /* "Numerals" comes first so digits (and ":") always render in Times New Roman */
-  --sans: Numerals, Raleway, system-ui, sans-serif;
+  --sans: Numerals, Raleway, "Pretendard Variable", Pretendard, system-ui, sans-serif; /* Korean falls through to Pretendard */
   --sf: Numerals, -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro", system-ui, sans-serif;
   --system: -apple-system, BlinkMacSystemFont, "SF Pro", system-ui, sans-serif; /* iOS status bar only */
 }
@@ -681,3 +681,164 @@ body.phone { background: var(--black); touch-action: manipulation; overscroll-be
 .send-btn { width: 40px; height: 40px; background: #c1ba9e; transition: opacity .2s ease; }
 .voice-btn img, .send-btn img { width: 18px; height: 18px; }
 .send-btn:disabled { opacity: .45; cursor: default; }
+
+/* ---------- Link targets (Figma "Link targets (added screens)") — text +15% like the rest of the app ---------- */
+/* Digits in these screens are Raleway (Times only where the design says so: titles, metric values) */
+.page, .etc-view { --sans: Raleway, "Pretendard Variable", Pretendard, system-ui, sans-serif; }
+.page *, .etc-view * { font-feature-settings: "lnum" 1; }
+.page-content { display: flex; flex-direction: column; gap: 24px; width: 354px; margin: 0 24px; padding: 112px 0 64px; }
+.crumb { font: 400 11.5px/normal var(--sans); color: var(--beige-40); white-space: pre; }
+.page-title { display: flex; flex-direction: column; gap: 6px; }
+.page-title h2 { margin: 0; font: 400 36px/1.1 var(--serif); letter-spacing: -.36px; color: var(--beige); white-space: nowrap; }
+.page-title p, .cap-m { font: 400 12.5px/normal var(--sans); color: var(--beige-60); white-space: pre; }
+.label-l { font: 500 18.5px/normal var(--sans); color: var(--beige); }
+.body-m { font: 400 16px/1.2 var(--sans); letter-spacing: -.14px; color: var(--beige); }
+.body-m.dim { color: var(--beige-60); }
+.row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.page .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--orange); flex: none; }
+.page .dot.beige { background: var(--beige); }
+.page-cta { display: flex; justify-content: flex-end; }
+.page .metric-row { width: 100%; }
+
+.warm-card {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 12px; width: 100%; padding: 18px;
+  border-radius: 16px; background: linear-gradient(160deg, #2a1a10 14.286%, #140e0b 85.714%); text-align: left;
+}
+/* Widgets in the sub pages have no stroke */
+.page .mcard, .warm-card.bordered { border: 0; }
+.note-head { display: flex; align-items: center; gap: 8px; font: 400 11.5px/normal var(--sans); color: var(--beige-40); }
+.warm-card .btn-outline { margin-top: 2px; }
+
+/* 01 Weekly report */
+.score-row { display: flex; align-items: flex-end; gap: 10px; }
+.score { font: 400 80px/1 var(--serif); color: var(--beige); }
+.score-label { display: flex; flex-direction: column; gap: 2px; padding-bottom: 6px; white-space: nowrap; }
+.score-label b { font: 500 18.5px/normal var(--sans); color: var(--beige); }
+.score-label small { font: 400 12.5px/normal var(--sans); color: var(--orange); }
+.rest-minutes { display: flex; flex-direction: column; gap: 12px; }
+.rm-bars { display: flex; align-items: flex-end; justify-content: space-between; }
+.rm-day { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.rm-day i { width: 28px; border-radius: 6px; background: var(--orange); }
+.rm-day i.low { background: rgba(242,231,218,.22); }
+.rm-day span { font: 400 11.5px/normal var(--sans); color: var(--beige-40); }
+
+/* 03 Hair status detail */
+.metric-grid { display: flex; flex-direction: column; gap: 12px; }
+.trend-card { gap: 12px; }
+.trend-card .row-between { width: 100%; }
+.trend-legend { display: flex; gap: 10px; }
+.trend-legend span { display: flex; align-items: center; gap: 4px; font: 400 11.5px/normal var(--sans); color: var(--beige-60); }
+.trend-chart { width: 100%; height: 96px; }
+.trend-days { display: flex; justify-content: space-between; width: 100%; font: 400 10.5px/normal var(--sans); color: var(--beige-40); }
+
+/* 04 Plan my week */
+.plan-list { display: flex; flex-direction: column; }
+.plan-row { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--beige-16); }
+.plan-date { display: flex; flex-direction: column; gap: 2px; width: 56px; flex: none; white-space: nowrap; }
+.plan-date span { font: 400 11.5px/normal var(--sans); color: var(--orange); transition: color .3s; }
+.plan-date small { font: 400 12.5px/normal var(--sans); color: var(--beige-60); }
+.plan-mode { display: flex; flex-direction: column; gap: 2px; flex: 1 0 0; min-width: 1px; white-space: nowrap; }
+.plan-mode b { font: 500 18.5px/normal var(--sans); color: var(--beige); transition: color .3s; }
+.plan-mode small { font: 400 12.5px/normal var(--sans); color: var(--beige-40); }
+.plan-row.off .plan-date span { color: var(--beige-40); }
+.plan-row.off .plan-mode b { color: var(--beige-60); }
+.plan-row .switch { zoom: .6; } /* same Switch/Default as MY, at the design's 34.8 × 16.2 */
+
+/* 06 Search */
+.search-field {
+  display: flex; align-items: center; gap: 10px; width: 100%; margin: 0; padding: 12px 16px;
+  border: 1px solid rgba(242,231,218,.12); border-radius: 100px; background: rgba(255,255,255,.04);
+}
+.search-field img { width: 20px; height: 20px; flex: none; }
+.search-field input {
+  flex: 1 0 0; min-width: 1px; padding: 0; border: 0; outline: 0; background: none; -webkit-appearance: none; appearance: none;
+  font: 500 18.5px/normal var(--sans); color: var(--beige); caret-color: var(--orange);
+}
+.search-field input::placeholder { color: var(--beige-40); font-weight: 400; }
+.search-field input::-webkit-search-cancel-button { display: none; }
+.search-cancel { font: 400 12.5px/normal var(--sans); color: var(--beige-60); }
+.search-block { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.chip-row { display: flex; gap: 8px; }
+.chip-row.wrap { flex-wrap: wrap; }
+.result-list { display: flex; flex-direction: column; }
+.result-list:empty { display: none; }
+.result { display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px 0; text-align: left; border-bottom: 1px solid var(--beige-16); }
+.result.oil { border-bottom: 0; }
+.result .thumb-sq { width: 56px; height: 56px; flex: none; border-radius: 12px; object-fit: cover; }
+.result .r-text { display: flex; flex-direction: column; gap: 4px; flex: 1 0 0; min-width: 1px; }
+.result b { font: 500 18.5px/normal var(--sans); color: var(--beige); white-space: nowrap; }
+.result small { font: 400 12.5px/normal var(--sans); color: var(--beige-60); white-space: pre; }
+.result > img:last-child { width: 16px; height: 16px; flex: none; }
+.search-empty { font: 400 16px/1.4 var(--sans); color: var(--beige-60); }
+
+/* 08 Edit profile */
+.avatar { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.avatar img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; }
+.link-orange { font: 400 16px/normal var(--sans); letter-spacing: -.14px; color: var(--orange); }
+.fields { display: flex; flex-direction: column; }
+.field { display: flex; flex-direction: column; gap: 6px; padding: 14px 0; border-bottom: 1px solid var(--beige-16); }
+.field span { font: 400 11.5px/normal var(--sans); color: var(--beige-40); }
+.field input { padding: 0; border: 0; outline: 0; background: none; font: 500 18.5px/normal var(--sans); color: var(--beige); caret-color: var(--orange); }
+
+/* 09 Device detail */
+.device-image { height: 220px; border-radius: 16px; overflow: hidden; flex: none; }
+.device-image img { width: 100%; height: 100%; object-fit: cover; }
+.stats { display: flex; gap: 12px; }
+.stat { flex: 1 0 0; min-width: 1px; gap: 6px; }
+.stat-value { display: flex; align-items: flex-end; gap: 4px; }
+.stat-value span { font: 400 30px/normal var(--serif); letter-spacing: -.3px; color: var(--beige); }
+.stat-value small { padding-bottom: 6px; font: 400 12.5px/normal var(--sans); color: var(--beige-60); }
+.rack { gap: 14px; }
+.rack .row-between { width: 100%; }
+.level { display: flex; align-items: center; gap: 12px; width: 100%; }
+.level > span { width: 60px; flex: none; font: 400 16px/normal var(--sans); letter-spacing: -.14px; color: var(--beige); }
+.level .track { position: relative; flex: 1 0 0; height: 6px; border-radius: 3px; overflow: hidden; background: rgba(242,231,218,.1); }
+.level .track i { position: absolute; left: 0; top: 0; height: 6px; border-radius: 3px; }
+.level small { width: 34px; text-align: right; font: 400 12.5px/normal var(--sans); color: var(--beige-60); }
+.level small.low { color: var(--orange); }
+.device-settings .setting-row { padding: 14px 0; }
+.device-settings .setting-row > img:first-child { width: 20px; height: 20px; }
+.disconnect { align-self: center; font: 400 16px/normal var(--sans); letter-spacing: -.14px; color: var(--beige-40); }
+
+/* 10 Report archive */
+.report-card { flex-direction: row; align-items: center; gap: 14px; height: 100px; }
+.rc-text { display: flex; flex-direction: column; gap: 4px; flex: 1 0 0; min-width: 1px; white-space: nowrap; }
+.rc-week { display: flex; align-items: center; gap: 6px; font: 400 11.5px/normal var(--sans); color: var(--beige-40); }
+.rc-week.new { color: var(--orange); }
+.rc-week .dot { width: 5px; height: 5px; }
+.rc-text b { font: 500 18.5px/normal var(--sans); color: var(--beige); }
+.rc-text small { font: 400 12.5px/normal var(--sans); color: var(--beige-60); }
+.rc-days { display: flex; align-items: flex-end; gap: 2px; white-space: nowrap; }
+.rc-days span { font: 400 30px/normal var(--serif); letter-spacing: -.3px; color: var(--beige); }
+.rc-days small { padding-bottom: 6px; font: 400 12.5px/normal var(--sans); color: var(--beige-60); }
+.report-card > img { width: 16px; height: 16px; flex: none; }
+
+/* 05 REST · etc. — own rituals instead of the mode carousel */
+.etc-view { display: none; position: absolute; top: 196px; left: 0; width: 402px; height: 548px; z-index: 11; }
+#rest.etc .etc-view { display: block; }
+#rest.etc .carousel { visibility: hidden; }
+.etc-head { display: flex; flex-direction: column; gap: 4px; padding-left: 24px; white-space: nowrap; }
+.etc-head p:first-child { font: 400 11.5px/normal var(--sans); color: var(--beige-40); }
+.etc-head p:last-child { font: 400 12.5px/normal var(--sans); color: var(--beige-60); }
+.etc-track {
+  position: absolute; top: 48px; left: 0; width: 402px; height: 500px; display: flex; align-items: center; gap: 20px;
+  padding: 0 76px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none;
+}
+.ritual-card {
+  position: relative; flex: none; width: 250px; height: 500px; overflow: hidden; scroll-snap-align: center;
+  border: 1px solid rgba(242,231,218,.12); border-radius: 16px;
+}
+.ritual-card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.ritual-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0) 30%, rgba(0,0,0,.55)); pointer-events: none; }
+.ritual-title { position: absolute; left: 0; right: 0; top: 189px; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--beige); text-align: center; }
+.ritual-title .t { font: 400 28px/1 var(--serif); letter-spacing: -.28px; }
+.ritual-title .d { font: 400 12.5px/normal var(--sans); white-space: pre; }
+.ritual-card .round-btn { position: absolute; left: 101px; top: 429px; z-index: 1; }
+.ritual-card.create {
+  height: 460px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 12px; padding-left: 28px;
+  border-style: dashed; background: rgba(255,255,255,.03); text-align: left;
+}
+.ritual-card.create::after { display: none; }
+.ritual-card.create .round-btn { position: static; }
+.ritual-card.create b { font: 500 18.5px/normal var(--sans); color: var(--beige); }
+.ritual-card.create small { font: 400 12.5px/normal var(--sans); color: var(--beige-60); }
